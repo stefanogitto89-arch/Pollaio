@@ -526,7 +526,7 @@ mesh(new THREE.BoxGeometry(8.7,.65,.75),signBoard,0,3.55,0,gateGroup);farmLabel(
  }
 
  // Avatar controllabile del proprietario: movimento libero sui viali della fattoria.
- const farmAvatar=new THREE.Group();farmAvatar.position.set(0,.02,7);scene.add(farmAvatar);
+ const farmAvatar=new THREE.Group();farmAvatar.position.set(0,.02,7);scene.add(farmAvatar);window.farmAvatarObject=farmAvatar;
  const avatarShirt=material(0x2d78d4),avatarSkin=material(0xe0ad83),avatarPants=material(0x26354b),avatarBoots=material(0x30271f),avatarHat=material(0xf0c94c);
  mesh(new THREE.CylinderGeometry(.24,.3,.68,10),avatarShirt,0,1.02,0,farmAvatar);
  mesh(new THREE.SphereGeometry(.21,12,10),avatarSkin,0,1.52,0,farmAvatar);
@@ -949,3 +949,46 @@ body.farm-controls-collapsed #farmQuickActions{display:none!important;}
 </script>
 
 <script id="farm-safe-autosave">(()=>{let last=0;function safeSave(){if(!window.farmGameState||!window.saveFarmGame)return;const now=Date.now();if(now-last<8000)return;last=now;window.saveFarmGame()}setInterval(safeSave,45000);window.addEventListener('pagehide',safeSave);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')safeSave()})})();</script>
+
+<script id="avatar-investment-walkways">
+(()=> {
+ const targets=[
+  {id:'hens',label:'🐔 Recinto galline',x:0,z:0,button:'buyhens',cost:'€500'},
+  {id:'pigs',label:'🐖 Recinto maiali',x:17,z:-4,button:'buypigs',cost:'€750'},
+  {id:'sheep',label:'🐑 Recinto pecore',x:-10,z:24,button:'buysheep',cost:'€600'},
+  {id:'cows',label:'🐄 Recinto mucche',x:9,z:24,button:'buycows',cost:'€1.000'},
+  {id:'horses',label:'🐎 Recinto cavalli',x:21,z:14,button:'buyhorses',cost:'€1.400'}
+ ];
+ const select=document.getElementById('avatarDestination');
+ targets.forEach(t=>{if(!select.querySelector('option[value="invest_'+t.id+'"]')){const o=document.createElement('option');o.value='invest_'+t.id;o.textContent='💶 Investi: '+t.label;select.appendChild(o)}});
+ const oldGo=window.farmAvatarGoToSelected;
+ window.farmAvatarGoToSelected=function(){
+  const id=select.value, t=targets.find(a=>'invest_'+a.id===id);
+  if(!t){oldGo();return}
+  if(window.avatarAutoWalk)clearInterval(window.avatarAutoWalk);
+  const st=document.getElementById('avatarStatus');st.textContent='🚶 Attraversa i viali verso '+t.label+'…';
+  window.avatarAutoWalk=setInterval(()=>{
+   const avatar=window.farmAvatarPosition?window.farmAvatarPosition():null;
+   const obj=window.farmAvatarObject;
+   if(!obj){clearInterval(window.avatarAutoWalk);return}
+   const dx=t.x-obj.position.x,dz=t.z-obj.position.z,d=Math.hypot(dx,dz);
+   if(d<2.6){clearInterval(window.avatarAutoWalk);window.avatarAutoWalk=null;st.textContent='📍 Arrivato al recinto '+t.label+'. Premi Investi / Interagisci.';return}
+   window.farmAvatarMove(dx,dz);
+  },100);
+ };
+ const oldInteract=window.farmAvatarInteract;
+ window.farmAvatarInteract=function(){
+  const obj=window.farmAvatarObject;
+  if(obj){let nearest=null,dist=Infinity;targets.forEach(t=>{const d=Math.hypot(obj.position.x-t.x,obj.position.z-t.z);if(d<dist){dist=d;nearest=t}});
+   if(nearest&&dist<3.6){const st=document.getElementById('avatarStatus');const b=document.getElementById(nearest.button);
+    if(!b){st.textContent='⚠️ Comando investimento non disponibile.';return}
+    if(b.disabled){st.textContent='💶 Fondi insufficienti o limite raggiunto per '+nearest.label+'.';return}
+    b.click();st.textContent='💶 Investimento effettuato nel recinto '+nearest.label+'. Animali aggiunti all’allevamento!';if(window.saveFarmGame)window.saveFarmGame();return;
+   }
+  }
+  oldInteract();
+ };
+ const panel=document.getElementById('avatarPanel');
+ const note=document.createElement('div');note.textContent='💶 Raggiungi un recinto e premi Interagisci per acquistare animali.';note.style.cssText='font-size:8px;color:#ffe08a;line-height:1.2;margin:3px 0';panel.insertBefore(note,document.getElementById('avatarInteract'));
+})();
+</script>
