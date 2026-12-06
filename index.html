@@ -86,8 +86,8 @@ document.getElementById('buyhens').onclick=()=>{if(state.money>=500){state.money
 document.getElementById('buyfeed').onclick=()=>{if(state.money>=150){state.money-=150;state.feed+=250;note('Scorta di mangime rifornita.');updateUI()}};
 document.getElementById('sell').onclick=()=>{if(state.eggs){let n=state.eggs;state.money+=Math.round(n*0.30*100)/100;state.eggs=0;note('Vendute '+n+' uova. Incasso €'+(n*.3).toFixed(2));updateUI()}else note('Non ci sono uova da vendere.')};
 document.getElementById('expand').onclick=()=>{if(state.money>=2000&&!state.expanded){state.money-=2000;state.expanded=true;state.hens+=200;buildCoop(1.6);repopulate();note('Capannone ampliato! Capacità e numero di galline aumentati.');updateUI()}};
-document.getElementById('pause').onclick=()=>{state.paused=!state.paused;document.getElementById('pause').textContent=state.paused?'▶ Riprendi':'⏸ Pausa';note(state.paused?'Simulazione in pausa.':'Simulazione ripresa.')};
-setInterval(()=>{if(state.paused)return;state.day++;let produced=Math.floor(state.hens*.72);let consumption=Math.ceil(state.hens*.12);state.eggs+=produced;state.feed=Math.max(0,state.feed-consumption);if(state.feed===0){note('⚠️ Mangime esaurito! La produzione è sospesa. Compra mangime.')}else note('Giorno '+state.day+': '+produced+' uova prodotte, '+consumption+' kg di mangime consumati.');
+document.getElementById('pause').onclick=()=>{state.paused=!state.paused;let button=document.getElementById('pause');button.textContent=state.paused?'▶ Riprendi':'⏸ Pausa';button.setAttribute('aria-pressed',String(state.paused));note(state.paused?'Simulazione in pausa.':'Simulazione ripresa.')};
+setInterval(()=>{if(state.paused)return;state.day++;let consumption=Math.ceil(state.hens*.12);let produced=0;if(state.feed>0){produced=Math.floor(state.hens*.72);state.feed=Math.max(0,state.feed-consumption);state.eggs+=produced;note('Giorno '+state.day+': '+produced+' uova prodotte, '+consumption+' kg di mangime consumati.');}else{note('⚠️ Mangime esaurito! La produzione è sospesa. Compra mangime.');}
 updateUI()},8000);
 let dragging=false,lastX=0,lastY=0,theta=Math.atan2(camera.position.x,camera.position.z),phi=Math.acos(camera.position.y/camera.position.length()),radius=camera.position.length();
 function setCam(){phi=Math.max(.2,Math.min(1.35,phi));camera.position.set(radius*Math.sin(phi)*Math.sin(theta),radius*Math.cos(phi),radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(0,1,0)}
@@ -96,7 +96,7 @@ renderer.domElement.addEventListener('pointermove',e=>{if(!dragging)return;theta
 renderer.domElement.addEventListener('pointerup',()=>dragging=false);
 renderer.domElement.addEventListener('wheel',e=>{radius=Math.max(10,Math.min(55,radius+e.deltaY*.025));setCam()},{passive:true});
 let clock=new THREE.Clock();
-function animate(){requestAnimationFrame(animate);let t=clock.getElapsedTime();hens.forEach((h,i)=>{h.g.position.x=h.homeX+Math.sin(t*.45+h.phase)*.24;h.g.position.z=h.homeZ+Math.cos(t*.35+h.phase)*.22;h.g.rotation.y=Math.sin(t*.3+h.phase)*.3;h.g.position.y=.22+Math.abs(Math.sin(t*5+h.phase))*.025});renderer.render(scene,camera)}
+function animate(){requestAnimationFrame(animate);let t=clock.getElapsedTime();if(!state.paused)hens.forEach((h,i)=>{h.g.position.x=h.homeX+Math.sin(t*.45+h.phase)*.24;h.g.position.z=h.homeZ+Math.cos(t*.35+h.phase)*.22;h.g.rotation.y=Math.sin(t*.3+h.phase)*.3;h.g.position.y=.22+Math.abs(Math.sin(t*5+h.phase))*.025});renderer.render(scene,camera)}
 animate();setCam();updateUI();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 })();
