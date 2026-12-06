@@ -290,10 +290,31 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  const state={money:2500,hens:100,eggs:0,feed:500,day:1,chicks:0,young:0,coops:1,pigs:0,salumi:20,sheep:0,cows:0,horses:0,cowMilkSold:0,sheepMilkSold:0,woolSold:0,meatSold:0,level:1,paused:false,workers:0,automationOn:false,pigFraction:0,horseFraction:0};
  const el=id=>document.getElementById(id);
  function note(msg){el('log').textContent=msg}
+ const animatedStats={};
+ const statFormatters={
+  money:v=>'€ '+v.toLocaleString('it-IT',{minimumFractionDigits:0,maximumFractionDigits:2}),
+  feed:v=>Math.round(v)+' kg',
+  cowMilkSold:v=>Math.round(v)+' L',sheepMilkSold:v=>Math.round(v)+' L',
+  woolSold:v=>Math.round(v)+' kg',meatSold:v=>Math.round(v)+' kg'
+ };
+ function animateStat(id,target){
+  let a=animatedStats[id];
+  if(!a){a=animatedStats[id]={value:target,from:target,target:target,start:performance.now()};}
+  else if(a.target!==target){a.from=a.value;a.target=target;a.start=performance.now();}
+ }
+ function animateStatFrame(now){
+  for(const [id,a] of Object.entries(animatedStats)){
+   const progress=Math.min(1,(now-a.start)/7600);
+   const eased=progress*progress*(3-2*progress);
+   a.value=a.from+(a.target-a.from)*eased;
+   el(id).textContent=(statFormatters[id]|| (v=>Math.round(v).toLocaleString('it-IT')))(a.value);
+  }
+  requestAnimationFrame(animateStatFrame);
+ }
+ requestAnimationFrame(animateStatFrame);
  function update(){
-  el('money').textContent='€ '+state.money.toLocaleString('it-IT');
-  el('hens').textContent=state.hens;el('eggs').textContent=state.eggs;
-  el('feed').textContent=state.feed+' kg';el('day').textContent=state.day;el('chicks').textContent=state.chicks;el('young').textContent=state.young;el('coops').textContent=state.coops;el('pigs').textContent=state.pigs;el('salumi').textContent=state.salumi;el('sheep').textContent=state.sheep;el('cows').textContent=state.cows;el('horses').textContent=state.horses;el('cowMilkSold').textContent=state.cowMilkSold+' L';el('sheepMilkSold').textContent=state.sheepMilkSold+' L';el('woolSold').textContent=state.woolSold+' kg';el('meatSold').textContent=state.meatSold+' kg';el('level').textContent=state.level;
+  animateStat('money',state.money);animateStat('hens',state.hens);animateStat('eggs',state.eggs);
+  animateStat('feed',state.feed);animateStat('day',state.day);animateStat('chicks',state.chicks);animateStat('young',state.young);animateStat('coops',state.coops);animateStat('pigs',state.pigs);animateStat('salumi',state.salumi);animateStat('sheep',state.sheep);animateStat('cows',state.cows);animateStat('horses',state.horses);animateStat('cowMilkSold',state.cowMilkSold);animateStat('sheepMilkSold',state.sheepMilkSold);animateStat('woolSold',state.woolSold);animateStat('meatSold',state.meatSold);animateStat('level',state.level);
   el('buyhens').disabled=state.money<500;el('buyfeed').disabled=state.money<150;
   el('expand').disabled=state.money<2000;el('buypigs').disabled=state.money<750;el('buysheep').disabled=state.money<600;el('buycows').disabled=state.money<1000;el('buyhorses').disabled=state.money<1400;el('horsemeat').disabled=state.horses<1;el('growth').disabled=state.money<3000*state.level;
   el('workers').textContent=state.workers;el('hireWorker').disabled=state.money<500;el('hireWorker').textContent='👷 Assumi 1 dipendente — €500';el('automationOn').checked=state.automationOn;el('pause').textContent=state.paused?'▶ Riprendi':'⏸ Pausa';el('pigcustomer').disabled=state.pigs<1;el('makesalumi').disabled=state.pigs<1;
