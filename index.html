@@ -59,6 +59,7 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  <button id="pause">⏸ Pausa</button>
  <div id="log">Benvenuto! La produzione parte automaticamente.</div>
  <div id="financeBox" style="background:#263b2b;border:2px solid #e6c46b;border-radius:10px;padding:8px;margin:6px 0;color:#fff;font-size:12px"><b style="color:#ffe08a">💶 GESTIONE FINANZIARIA</b><div id="financeAdvice" style="margin:5px 0;line-height:1.35">Controllo liquidità, mangime e stipendi…</div><button id="emergencyLoan" style="background:#6f9fdb;color:#10243b">🏦 Richiedi prestito emergenza — €5.000</button><small id="loanStatus" style="display:block;color:#f4e7a5">Prestito disponibile una sola volta nella partita.</small></div>
+ <div id="productionTips" style="background:#3d5a35;border:2px solid #8bc77a;border-radius:10px;padding:8px;margin:6px 0;color:#fff;font-size:12px"><b style="color:#d9ffad">💡 CONSIGLI DI PRODUZIONE</b><div id="productionAdvice" style="margin:5px 0;line-height:1.35">I consigli si aggiorneranno durante la partita.</div></div>
 </div>
 <div id="help">🖱️ Trascina per ruotare · Rotella per zoom · Su smartphone: trascina e pizzica</div>
 <style>
@@ -380,6 +381,20 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
   el('financeAdvice').textContent=advice;
   el('emergencyLoan').disabled=state.emergencyLoanTaken||state.money>2000;
   el('loanStatus').textContent=state.emergencyLoanTaken?'Prestito già utilizzato in questa partita.':(state.money>2000?'Disponibile solo con cassa ≤ €2.000.':'Una tantum: aggiunge €5.000 alla cassa.');
+  const tips=[];
+  if(feedDays<3)tips.push('🌾 PRIORITÀ: mangime per '+(Number.isFinite(feedDays)?feedDays:'0')+' giorni. Rifornisci per non fermare la produzione.');
+  if(state.hens>0&&state.eggs>=state.hens*2)tips.push('🥚 Hai molte uova in scorta: vendile oppure imposta una percentuale di vendita automatica.');
+  if(state.hens<150&&state.money>=500)tips.push('🐔 Puoi aumentare il reparto uova: compra 50 galline (€500), ma controlla prima la scorta di mangime.');
+  if(state.level===1)tips.push('🏡 Sviluppa l’azienda al livello 2 (€'+(3000*state.level).toLocaleString('it-IT')+') per avviare la resa della serra.');
+  if(state.level>1&&state.agri>0&&(!state.automationOn||state.workers<1))tips.push('🥬 Hai raccolto agricolo in magazzino: attiva l’automazione con almeno un dipendente per venderlo a €8/unità.');
+  if(state.pigs>0&&(!state.automationOn||state.workers<1||Number(el('pctPig').value)===0))tips.push('🐖 Linea salumi suini: possiedi maiali. Attiva automazione e imposta una percentuale nella linea maiali → salumi.');
+  if(state.horses>0&&(!state.automationOn||state.workers<1||Number(el('pctHorse').value)===0))tips.push('🐎 Linea carne equina: imposta la percentuale cavalli → prodotti carne solo se la liquidità copre mangime e stipendi.');
+  if((state.sheep>0||state.cows>0)&&(!state.automationOn||state.workers<1||Number(el('pctAnimalProducts').value)===0))tips.push('🐑🐄 Attiva la linea prodotti animali per monetizzare latte, lana e carne; verifica la cassa prima di aumentare il bestiame.');
+  if(state.workers>0&&!state.automationOn)tips.push('👷 Hai '+state.workers+' dipendenti (€'+(state.workers*50)+'/giorno) ma automazione spenta: avviala soltanto se le linee selezionate generano ricavi sufficienti.');
+  if(state.money<5000)tips.push('💶 Liquidità bassa: vendi prodotti già disponibili e rimanda gli acquisti/espansioni.');
+  if(state.money>=5000&&feedDays>=3&&state.level>1)tips.push('📈 Situazione stabile: aumenta gradualmente la produzione e confronta i ricavi con i costi giornalieri.');
+  if(tips.length===0)tips.push('✅ Tutto regolare: controlla ogni giorno mangime, scorte e saldo per mantenere la produzione efficiente.');
+  el('productionAdvice').textContent=tips.slice(0,4).join(' ');
  }
  el('emergencyLoan').addEventListener('click',()=>{if(state.emergencyLoanTaken||state.money>2000)return note('Il prestito di emergenza è disponibile una sola volta e solo con cassa ≤ €2.000.');state.money+=5000;state.emergencyLoanTaken=true;note('🏦 Prestito di emergenza erogato: +€5.000. È una misura una tantum.');update()});
  el('buyhens').addEventListener('click',()=>{if(state.money<500){note('Cassa insufficiente!');return}state.money-=500;state.hens+=50;if(window.syncChickenPopulation)window.syncChickenPopulation(state.hens);note('Acquistate 50 galline! Nel recinto ora se ne vedono '+Math.min(state.hens,600)+'.');update()});
