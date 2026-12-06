@@ -12,14 +12,15 @@ h1{font-size:18px;margin:0 0 8px}p{color:#d2dbc9;font-size:13px;margin:4px 0 12p
 button{border:0;border-radius:9px;padding:10px 12px;margin:4px 0;width:100%;font-weight:700;background:#e6c46b;color:#293321;cursor:pointer}
 button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;overflow:auto;margin-top:8px}
 #help{position:fixed;bottom:12px;left:12px;z-index:3;background:#17231bdc;border-radius:10px;padding:8px 12px;font-size:12px;color:#dce4d5}
-@media(max-width:600px){#panel{top:auto;bottom:58px;right:8px;width:158px;max-height:46vh;overflow-y:auto;padding:7px;gap:0}#panel h1{font-size:14px;margin-bottom:5px}#panel p{font-size:10px;line-height:1.25;margin:3px 0 6px}#panel button{font-size:10px;line-height:1.15;padding:6px 5px;margin:2px 0;border-radius:6px}#log{font-size:10px;max-height:50px;margin-top:5px}#hud{right:172px;gap:4px;top:7px}.stat{min-width:65px;padding:4px 6px;font-size:10px;border-radius:7px}.stat b{font-size:12px}#help{max-width:calc(100vw - 180px);font-size:9px;padding:5px 7px;bottom:7px;left:7px}}
-#game{z-index:0}
+@media(max-width:600px){#panel{top:auto;bottom:58px;right:8px;width:158px;max-height:46vh;overflow-y:auto;padding:7px;gap:0}#panel h1{font-size:14px;margin-bottom:5px}#panel p{font-size:10px;line-height:1.25;margin:3px 0 6px}#panel button{font-size:10px;line-height:1.15;padding:6px 5px;margin:2px 0;border-radius:6px}#log{font-size:10px;max-height:50px;margin-top:5px}#hud{right:172px;gap:4px;top:7px}.stat{min-width:65px;padding:4px 6px;font-size:10px;border-radius:7px}.stat b{font-size:12px}#help{max-width:calc(100vw - 180px);font-size:9px;padding:5px 7px;bottom:7px;left:7px}#zoomControls{right:8px;top:48%;width:34px}#zoomControls button{width:34px;height:34px;font-size:22px;border-radius:7px}}
+#zoomControls{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:10001;width:44px;display:flex;flex-direction:column;gap:7px;pointer-events:auto}#zoomControls button{width:44px;height:44px;margin:0;padding:0;font-size:26px;line-height:1;border:1px solid #71816b;border-radius:10px;background:#17231be8;color:#ffe08a;touch-action:manipulation}#game{z-index:0}
 #panel{z-index:9999;pointer-events:auto;position:fixed}#panel button{position:relative;z-index:10000;pointer-events:auto;touch-action: manipulation}
 #hud{z-index:5;pointer-events:none}
 </style>
 </head>
 <body>
 <div id="game"></div>
+<div id="zoomControls" aria-label="Regola visualizzazione"><button id="zoomIn" title="Avvicina">+</button><button id="zoomOut" title="Allontana">−</button></div>
 <div id="hud">
  <div class="stat">💶 Cassa<b id="money">€ 2.500</b></div>
  <div class="stat">🐔 Galline<b id="hens">100</b></div>
@@ -49,7 +50,7 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  if(!window.THREE){document.getElementById('log').textContent='Grafica 3D non disponibile: verifica la connessione internet.';return}
  const scene=new THREE.Scene();scene.background=new THREE.Color(0x9fd5f3);scene.fog=new THREE.Fog(0x9fd5f3,45,95);
  const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,180);
- let radius=25,theta=.72,phi=.92;function cameraUpdate(){phi=Math.max(.35,Math.min(1.35,phi));camera.position.set(radius*Math.sin(phi)*Math.sin(theta),radius*Math.cos(phi),radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(0,1.3,0)}
+ let radius=32,theta=.72,phi=.92;function cameraUpdate(){phi=Math.max(.35,Math.min(1.35,phi));camera.position.set(radius*Math.sin(phi)*Math.sin(theta),radius*Math.cos(phi),radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(0,1.3,0)}
  const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=false;host.appendChild(renderer.domElement);
  scene.add(new THREE.HemisphereLight(0xffffff,0x53743c,2.1));const sun=new THREE.DirectionalLight(0xfff4d6,2.4);sun.position.set(-15,28,12);sun.castShadow=false;scene.add(sun);
  const material=(color,rough=.85)=>new THREE.MeshStandardMaterial({color,roughness:rough});
@@ -228,7 +229,7 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  // camera controls
  let drag=false,lastX=0,lastY=0;renderer.domElement.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
  renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;theta-=(e.clientX-lastX)*.006;phi+=(e.clientY-lastY)*.006;lastX=e.clientX;lastY=e.clientY;cameraUpdate()});renderer.domElement.addEventListener('pointerup',()=>drag=false);
- renderer.domElement.addEventListener('wheel',e=>{radius=Math.max(14,Math.min(48,radius+e.deltaY*.025));cameraUpdate()},{passive:true});
+ renderer.domElement.addEventListener('wheel',e=>{radius=Math.max(10,Math.min(75,radius+e.deltaY*.025));cameraUpdate()},{passive:true});\n document.getElementById('zoomIn').addEventListener('click',()=>{radius=Math.max(10,radius-3);cameraUpdate()});\n document.getElementById('zoomOut').addEventListener('click',()=>{radius=Math.min(75,radius+4);cameraUpdate()});
  cameraUpdate();const clock=new THREE.Clock();
  function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();[...chickenList,...chickList,...youngList].forEach((h,i)=>{h.g.position.x=h.x+Math.sin(t*.45*h.walk+h.phase)*.85;h.g.position.z=h.z+Math.cos(t*.35*h.walk+h.phase)*.7;h.g.rotation.y=Math.sin(t*.25+h.phase)*.35;h.g.position.y=.18+Math.abs(Math.sin(t*5+h.phase))*.035});
  if(truckMoving){truckX+=.12;truck.position.x=truckX;if(truckX>24){truckMoving=false;truck.visible=false}} pigList.forEach(p=>{p.g.position.x=p.x+Math.sin(t*.25+p.phase)*.35;p.g.position.z=p.z+Math.cos(t*.2+p.phase)*.25;p.g.rotation.y=Math.sin(t*.15+p.phase)*.2});visitors.forEach(v=>{v.g.position.x=v.x+Math.sin(t*.2+v.phase)*.18;v.g.rotation.y=Math.sin(t*.12+v.phase)*.15});customerVehicles.forEach(v=>placeCustomerVehicle(v,t));
