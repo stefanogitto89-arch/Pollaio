@@ -40,6 +40,30 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
 <div id="help">🖱️ Trascina per ruotare · Rotella per zoom · Su smartphone: trascina e pizzica</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r160/three.min.js"></script>
 <script>
+// Fallback gestionale: mantiene i pulsanti funzionanti anche se Three.js non si carica.
+if (typeof THREE === 'undefined') {
+(() => {
+ const state={money:2500,hens:100,eggs:0,feed:500,day:1,expanded:false,paused:false};
+ const el=id=>document.getElementById(id);
+ const note=s=>{el('log').textContent=s};
+ function updateUI(){
+  for(const [id,val] of Object.entries({money:'€ '+state.money.toLocaleString('it-IT'),hens:state.hens,eggs:state.eggs,feed:state.feed+' kg',day:state.day})) el(id).textContent=val;
+  el('buyhens').disabled=state.money<500;
+  el('buyfeed').disabled=state.money<150;
+  el('expand').disabled=state.money<2000||state.expanded;
+ }
+ el('buyhens').onclick=()=>{if(state.money>=500){state.money-=500;state.hens+=50;note('50 galline aggiunte al tuo allevamento!');updateUI()}};
+ el('buyfeed').onclick=()=>{if(state.money>=150){state.money-=150;state.feed+=250;note('Scorta di mangime rifornita.');updateUI()}};
+ el('sell').onclick=()=>{if(state.eggs){const n=state.eggs;state.money+=Math.round(n*0.30*100)/100;state.eggs=0;note('Vendute '+n+' uova. Incasso €'+(n*.3).toFixed(2));updateUI()}else note('Non ci sono uova da vendere.')};
+ el('expand').onclick=()=>{if(state.money>=2000&&!state.expanded){state.money-=2000;state.expanded=true;state.hens+=200;note('Capannone ampliato! Galline aumentate.');updateUI()}};
+ el('pause').onclick=()=>{state.paused=!state.paused;el('pause').textContent=state.paused?'▶ Riprendi':'⏸ Pausa';el('pause').setAttribute('aria-pressed',String(state.paused));note(state.paused?'Simulazione in pausa.':'Simulazione ripresa.')};
+ setInterval(()=>{if(state.paused)return;state.day++;const consumption=Math.ceil(state.hens*.12);if(state.feed>0){const produced=Math.floor(state.hens*.72);state.feed=Math.max(0,state.feed-consumption);state.eggs+=produced;note('Giorno '+state.day+': '+produced+' uova prodotte, '+consumption+' kg di mangime consumati.')}else note('⚠️ Mangime esaurito! La produzione è sospesa. Compra mangime.');updateUI()},8000);
+ note('Modalità gestionale attiva: il 3D non è stato caricato, ma i pulsanti funzionano.');
+ updateUI();
+})();
+}
+</script>
+<script>
 (() => {
 const root=document.getElementById('game');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9ac7df);scene.fog=new THREE.Fog(0x9ac7df,45,110);
