@@ -52,7 +52,7 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  const scene=new THREE.Scene();scene.background=new THREE.Color(0x9fd5f3);scene.fog=new THREE.Fog(0x9fd5f3,45,95);
  const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,180);
  let radius=25,theta=.72,phi=.92;function cameraUpdate(){phi=Math.max(.35,Math.min(1.35,phi));camera.position.set(radius*Math.sin(phi)*Math.sin(theta),radius*Math.cos(phi),radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(0,1.3,0)}
- const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=false;host.appendChild(renderer.domElement);
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=false;host.appendChild(renderer.domElement);
  scene.add(new THREE.HemisphereLight(0xffffff,0x53743c,2.1));const sun=new THREE.DirectionalLight(0xfff4d6,2.4);sun.position.set(-15,28,12);sun.castShadow=false;scene.add(sun);
  const material=(color,rough=.85)=>new THREE.MeshStandardMaterial({color,roughness:rough});
  const grass=material(0x62a944),darkGrass=material(0x4c9137),wood=material(0x98633b),cream=material(0xf0dfbb),red=material(0xa94435),white=material(0xfaf3e3),yellow=material(0xe9b52e),green=material(0x2e7737),black=material(0x302a22);
