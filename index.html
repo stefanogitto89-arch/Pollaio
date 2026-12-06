@@ -164,6 +164,15 @@ window.toggleFullAutomation=function(){const ids=['staffEggs','staffCrops','staf
  mesh(new THREE.BoxGeometry(42,.045,4.2),pathEdge,0,.035,13);mesh(new THREE.BoxGeometry(41,.055,3.5),pathMat,0,.06,13);
  // Piccole chiazze di terreno lavorato vicino alla serra.
  const tilled=material(0x795b3b);mesh(new THREE.BoxGeometry(9,.04,7),tilled,0,.035,-25);
+// Orto coltivato: solchi, piantine e piccolo cartello.
+(function addFarmVegetableGarden(){
+ const soilRidge=material(0x5d452e),leafCrop=material(0x3f8e35),leafBright=material(0x74b94c),signWood=material(0x9b7045),signPaint=material(0xf0dfb8);
+ const plot=new THREE.Group();plot.position.set(0,.06,-25);scene.add(plot);
+ for(let row=0;row<5;row++){const z=-3+row*1.35;const ridge=new THREE.Mesh(new THREE.BoxGeometry(8.2,.11,.32),soilRidge);ridge.position.set(0,.03,z);plot.add(ridge);
+   for(let col=0;col<9;col++){const x=-3.5+col*.88;const stem=new THREE.Mesh(new THREE.CylinderGeometry(.035,.05,.32,5),leafCrop);stem.position.set(x,.22,z);plot.add(stem);const leaves=new THREE.Mesh(new THREE.SphereGeometry(.22,7,5),col%3===0?leafBright:leafCrop);leaves.position.set(x,.38,z);leaves.scale.set(1,.55,1.3);leaves.castShadow=true;plot.add(leaves);if(row%2===0&&col%3===0){const fruit=new THREE.Mesh(new THREE.SphereGeometry(.11,7,6),material(row===0?0xc84a35:0xe9b84b));fruit.position.set(x+.13,.34,z+.12);plot.add(fruit)}}}
+ const placard=new THREE.Group();placard.position.set(4.5,0,-28.3);scene.add(placard);const post=new THREE.Mesh(new THREE.BoxGeometry(.12,1.1,.12),signWood);post.position.y=.55;placard.add(post);const board=new THREE.Mesh(new THREE.BoxGeometry(1.25,.48,.12),signPaint);board.position.set(0,.92,0);placard.add(board);
+ const canvas=document.createElement('canvas');canvas.width=256;canvas.height=96;const ctx=canvas.getContext('2d');ctx.fillStyle='#f0dfb8';ctx.fillRect(0,0,256,96);ctx.fillStyle='#36542b';ctx.font='bold 34px Arial';ctx.textAlign='center';ctx.fillText('ORTO',128,60);const texture=new THREE.CanvasTexture(canvas);const label=new THREE.Mesh(new THREE.PlaneGeometry(1.15,.42),new THREE.MeshBasicMaterial({map:texture,transparent:true}));label.position.set(0,.92,.07);placard.add(label);
+})();
 // === EDIFICI 3D DETTAGLIATI DELLA FATTORIA ===
 const buildingCream=material(0xe8dfc7),roofTile=material(0x9e4437),steel=material(0x9aa9ad,.42),signBoard=material(0x6a3d20);
 function farmLabel(text,x,y,z,width=4.8){
