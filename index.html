@@ -831,6 +831,24 @@ body.farm-controls-collapsed #farmQuickActions{display:none!important;}
 </style>
 <button id="farmControlsToggle" type="button" aria-expanded="false" onclick="document.body.classList.toggle('farm-controls-collapsed');this.setAttribute('aria-expanded',String(!document.body.classList.contains('farm-controls-collapsed')));this.textContent=document.body.classList.contains('farm-controls-collapsed')?'☰ Comandi':'✕ Nascondi comandi'">☰ Comandi</button>
 <script id="farm-controls-foldaway-script">document.body.classList.add('farm-controls-collapsed');</script>
+
+<style id="mobile-performance-layout">
+/* Disposizione mobile più leggera e con pannelli meno invasivi. */
+@media(max-width:600px){
+ #panel{right:5px!important;bottom:5px!important;width:146px!important;max-width:39vw!important;max-height:31vh!important;padding:5px!important;border-radius:9px!important;background:#10201be8!important}
+ #panel h1{font-size:12px!important}#panel>p{display:none!important}
+ #panel button{font-size:9px!important;padding:5px 4px!important;line-height:1.1!important}
+ #panel>div[style*="background:#3d5a35"]{max-height:18vh!important;overflow:auto!important}
+ #panel #log{max-height:34px!important;font-size:9px!important}
+ #farmCameraDock{left:5px!important;bottom:5px!important;width:105px!important;padding:4px!important;opacity:.92}
+ #farmCameraDock button{width:48%!important;font-size:8px!important;padding:3px!important}
+ #farmCameraDock small{font-size:7px!important}
+ #farmViewSelector{max-width:118px!important;top:116px!important}
+ #zoomControls{right:5px!important;top:46%!important}
+ #help{left:5px!important;bottom:116px!important;max-width:calc(100vw - 165px)!important;font-size:8px!important}
+}
+@media(min-width:601px) and (max-width:999px){#panel{max-height:28vh!important}#farmCameraDock{width:145px!important}}
+</style>
 </body>
 <script id="farm-autonomous-customer-sales">
 (()=> {
