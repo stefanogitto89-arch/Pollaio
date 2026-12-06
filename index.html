@@ -157,7 +157,7 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  // Strade per i clienti: strada pubblica esterna e vialetto d'ingresso fino al cancello.
  const roadMat=material(0x454a4a),roadStripe=material(0xf4d45c),parkingMat=material(0xb9c5b0);
  const publicRoad=mesh(new THREE.PlaneGeometry(54,5.5),roadMat,0,.04,23);publicRoad.rotation.x=-Math.PI/2;
- const driveway=mesh(new THREE.PlaneGeometry(5.5,15),roadMat,0,.045,15.5);driveway.rotation.x=-Math.PI/2;
+ const driveway=mesh(new THREE.PlaneGeometry(5.5,10),roadMat,0,.045,15.5);driveway.rotation.x=-Math.PI/2; // il vialetto termina all'esterno della recinzione (z=10)
  for(let x=-25;x<=25;x+=4)mesh(new THREE.BoxGeometry(1.8,.035,.12),roadStripe,x,.075,23);
  // parcheggio visitatori a lato del vialetto
  mesh(new THREE.PlaneGeometry(10,7),parkingMat,8,.04,15.5).rotation.x=-Math.PI/2;
