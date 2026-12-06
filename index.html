@@ -36,9 +36,33 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
 #hud .stat b{width:100%;min-height:1.35em;overflow:hidden;text-overflow:clip;white-space:nowrap;font-variant-numeric:tabular-nums;}
 @media(max-width:600px){#hud .stat{flex:0 0 65px;width:65px;min-width:65px;max-width:65px;padding:4px 5px;}#hud .stat b{font-size:12px;font-variant-numeric:tabular-nums;}}
 </style>
-</head>
+
+<style id="dashboard360">
+#farmTop{position:fixed;z-index:20;top:8px;left:10px;right:10px;display:flex;align-items:center;gap:7px;pointer-events:none;flex-wrap:wrap}
+#farmBrand{background:linear-gradient(135deg,#59391b,#a66c2d);border:2px solid #e8c47b;border-radius:16px;padding:7px 13px;font-size:clamp(15px,1.8vw,25px);font-weight:900;text-shadow:0 2px 3px #241507;box-shadow:0 3px 12px #0008}
+#farmTop .fstat{background:linear-gradient(180deg,#102a2bfa,#071718f2);border:1px solid #4d9b8a;border-radius:18px;padding:5px 12px;font-size:11px;color:#e5f4e9;min-width:85px;text-align:center;box-shadow:0 3px 10px #0007}
+#farmTop .fstat b{display:block;color:#ffdf75;font-size:clamp(12px,1.2vw,17px)}
+#farmSide{position:fixed;z-index:19;top:95px;left:10px;width:145px;background:#071b20eF;border:1px solid #438b85;border-radius:14px;padding:6px;box-shadow:0 4px 15px #0008}
+#farmSide button{margin:2px 0;padding:7px 8px;text-align:left;background:linear-gradient(90deg,#173e40,#092126);border:1px solid #2b6765;color:#f1f8e9;font-size:12px}
+#farmRight{position:fixed;z-index:19;top:75px;right:10px;width:210px;display:grid;gap:7px;pointer-events:none}
+#farmRight .fbox{background:linear-gradient(145deg,#092226f2,#041316f2);border:1px solid #3f8e82;border-radius:14px;padding:9px 11px;box-shadow:0 4px 14px #0009;font-size:12px}
+#farmRight h3{margin:0 0 6px;color:#ffdf76;font-size:14px}
+#farmRight .frow{display:flex;justify-content:space-between;border-bottom:1px solid #244e4a;padding:3px 0}
+#farmBottom{position:fixed;z-index:19;bottom:8px;left:10px;right:10px;display:flex;gap:6px;justify-content:center;pointer-events:auto}
+#farmBottom button{width:auto;flex:1;max-width:145px;margin:0;padding:9px 5px;background:linear-gradient(180deg,#173e42,#07191e);border:1px solid #47958a;color:#fff;font-size:12px;box-shadow:0 3px 10px #0009}
+#farmBottom button.primary{background:linear-gradient(180deg,#58b63a,#1a7024);border:2px solid #b4e77c}
+#farmSide,#farmRight,#farmBottom{display:none}
+@media(min-width:1000px){#farmSide,#farmRight,#farmBottom{display:flex}#farmSide{flex-direction:column}#farmRight{display:grid}#farmBottom{bottom:8px}#panel{left:165px;right:230px;bottom:72px;top:auto;width:auto;max-height:24vh;display:flex;flex-direction:row;flex-wrap:wrap;overflow:auto;align-items:flex-start;background:#061b1ceF;border-color:#4b9b8c}#panel h1,#panel>p{flex:0 0 100%}#panel>button{flex:1 1 105px;max-width:170px}#panel>div{flex:1 1 230px;max-width:350px}#help{bottom:calc(24vh + 78px);left:165px}}
+@media(max-width:999px){#farmTop{right:52px;left:5px;top:5px;gap:3px}#farmBrand{font-size:13px;padding:4px 7px}#farmTop .fstat{min-width:55px;padding:3px 5px;font-size:9px}#farmTop .fstat b{font-size:11px}}
+</style></head>
 <body>
-<div id="game"></div>
+
+<div id="farmTop"><div id="farmBrand">🐓 Fattoria 360° <small style="display:block;font-size:10px;font-weight:600">Gestionale Agricolo 3D</small></div>
+<div class="fstat">⭐ Livello<b id="dLevel">1</b></div><div class="fstat">💶 Cassa<b id="dMoney">€ 2.500</b></div><div class="fstat">🌿 Mangime<b id="dFeed">500 kg</b></div><div class="fstat">⚡ Energia<b>—</b></div><div class="fstat">💧 Acqua<b>—</b></div><div class="fstat">👷 Dipendenti<b id="dWorkers">0</b></div><div class="fstat">📅 Giorno<b id="dDay">1</b></div><div class="fstat">🕒 Ora<b id="dClock">06:00</b></div></div>
+<div id="farmSide"><button>🎯 Vista 360°</button><button onclick="document.getElementById('panel').scrollIntoView({behavior:'smooth'})">🏡 Azienda</button><button onclick="document.getElementById('buypigs').click()">🐖 Allevamenti</button><button onclick="document.getElementById('growth').click()">🌱 Coltivazioni / Espandi</button><button onclick="document.getElementById('productionTips').scrollIntoView({behavior:'smooth'})">⚙️ Produzioni</button><button onclick="document.getElementById('sell').click()">🛒 Vendite</button><button onclick="document.getElementById('financeBox').scrollIntoView({behavior:'smooth'})">📊 Finanze / KPI</button><button onclick="document.getElementById('hireWorker').click()">👷 Dipendenti</button><button onclick="document.getElementById('pause').click()">⏯ Pausa / Riprendi</button></div>
+<div id="farmRight"><div class="fbox"><h3>📊 Bilancio Aziendale</h3><div class="frow"><span>Cassa attuale</span><b id="rMoney">€ 2.500</b></div><div class="frow"><span>Costi dipendenti/g</span><b id="rWage">€ 0</b></div><div class="frow"><span>Uova in magazzino</span><b id="rEggs">0</b></div></div><div class="fbox"><h3>🛡️ Prevenzione Bancarotta</h3><div id="rFinance">Monitoraggio liquidità e mangime attivo.</div></div><div class="fbox"><h3>💡 Consigli Gestionali</h3><div id="rTips">Consigli dinamici disponibili.</div></div></div>
+<div id="farmBottom"><button class="primary" onclick="document.getElementById('pause').click()">▶ Avvia / Pausa</button><button onclick="document.getElementById('buyhens').click()">🐔 Galline</button><button onclick="document.getElementById('buysheep').click()">🐑 Pecore</button><button onclick="document.getElementById('buycows').click()">🐄 Mucche</button><button onclick="document.getElementById('buyhorses').click()">🐎 Cavalli</button><button onclick="document.getElementById('growth').click()">🏗️ Espansioni</button><button onclick="document.getElementById('emergencyLoan').click()">🏦 Prestito</button></div>
+<script id="farmDashboardSync">setInterval(()=>{const copy=(from,to)=>{const a=document.getElementById(from),b=document.getElementById(to);if(a&&b)b.textContent=a.textContent};copy('level','dLevel');copy('money','dMoney');copy('feed','dFeed');copy('workers','dWorkers');copy('day','dDay');copy('gameClock','dClock');copy('money','rMoney');copy('eggs','rEggs');const w=document.getElementById('workers');if(w)document.getElementById('rWage').textContent='€ '+(Number(w.textContent||0)*50)+'/giorno';const f=document.getElementById('financeAdvice'),t=document.getElementById('productionAdvice');if(f)document.getElementById('rFinance').textContent=f.textContent;if(t)document.getElementById('rTips').textContent=t.textContent;},700);</script><div id="game"></div>
 <div id="zoomControls" aria-label="Regola visualizzazione"><button id="zoomIn" title="Avvicina">+</button><button id="zoomOut" title="Allontana">−</button></div>
 <div id="hud">
  <div class="stat">💶 Cassa<b id="money">€ 2.500</b></div>
