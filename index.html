@@ -34,7 +34,7 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  <button id="buyhens">Acquista 50 galline — €500</button>
  <button id="buyfeed">Compra 250 kg mangime — €150</button>
  <button id="sell">Vendi uova (tutte) — €0,30/uovo</button>
- <button id="expand">Costruisci un altro pollaio — €2.000</button><button id="incubate">Incuba 10 uova → 5 pulcini</button><button id="buypigs">Acquista 5 maiali — €750</button><button id="sellpigs">Vendi tutti i maiali — €250/capo</button><button id="pigcustomer">Cliente acquista 1 maiale — €300</button><button id="makesalumi">Trasforma 1 maiale in 20 salumi</button><button id="buysheep">🐑 Acquista 3 pecore — €600</button><button id="buycows">🐄 Acquista 2 mucche — €1.000</button><button id="growth">📈 Sviluppa azienda — €3.000</button>
+ <button id="expand">Costruisci un altro pollaio — €2.000</button><button id="incubate">Incuba 10 uova → 5 pulcini</button><button id="buypigs">Acquista 5 maiali — €750</button><button id="sellpigs">Vendi tutti i maiali — €250/capo</button><button id="pigcustomer">Cliente acquista 1 maiale — €300</button><button id="makesalumi">Trasforma 1 maiale in 20 salumi</button><button id="buysheep">🐑 Acquista 3 pecore — €600</button><button id="buycows">🐄 Acquista 2 mucche — €1.000</button><button id="buyhorses">🐎 Acquista 2 cavalli — €1.400</button><button id="horsemeat">🥩 Produci 25 salumi di cavallo</button><button id="growth">📈 Sviluppa azienda — €3.000</button>
  <button id="pause">⏸ Pausa</button>
  <div id="log">Benvenuto! La produzione parte automaticamente.</div>
 </div>
@@ -51,7 +51,7 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  if(!window.THREE){document.getElementById('log').textContent='Grafica 3D non disponibile: verifica la connessione internet.';return}
  const scene=new THREE.Scene();scene.background=new THREE.Color(0x9fd5f3);scene.fog=new THREE.Fog(0x9fd5f3,110,220);
  const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,180);
- let radius=25,theta=.72,phi=.92;function cameraUpdate(){phi=Math.max(.35,Math.min(1.35,phi));camera.position.set(radius*Math.sin(phi)*Math.sin(theta),radius*Math.cos(phi),radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(0,1.3,0)}
+ let radius=40,theta=.72,phi=.92;function cameraUpdate(){phi=Math.max(.35,Math.min(1.35,phi));camera.position.set(radius*Math.sin(phi)*Math.sin(theta),radius*Math.cos(phi),radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(0,1.3,0)}
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,2.25));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=false;host.appendChild(renderer.domElement);
  scene.add(new THREE.HemisphereLight(0xffffff,0x53743c,2.1));const sun=new THREE.DirectionalLight(0xfff4d6,2.4);sun.position.set(-15,28,12);sun.castShadow=false;scene.add(sun);
  const material=(color,rough=.85)=>new THREE.MeshStandardMaterial({color,roughness:rough});
@@ -82,7 +82,7 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  window.getCoopCount=()=>coopList.length;
  // trees
  function tree(x,z,scale=1){mesh(new THREE.CylinderGeometry(.22*scale,.35*scale,2*scale,8),wood,x,scale,z);mesh(new THREE.SphereGeometry(1.25*scale,12,10),green,x,2*scale,z);mesh(new THREE.SphereGeometry(.85*scale,10,8),material(0x3e8b3c),x+.45*scale,2.6*scale,z+.15*scale)}
- tree(-10,-7,1.2);tree(10,-6,1.1);tree(-10,7,1.25);tree(10,7,.9);tree(7,0,.8);
+ tree(-10,-7,1.2);tree(10,-6,1.1);tree(-10,7,1.25);tree(10,7,.9);tree(7,0,.8);\n // Alberi alti lungo tutto il perimetro come barriera verde.\n for(let x=-32;x<=32;x+=5){tree(x,-32,2.7);tree(x,32,2.7)}for(let z=-27;z<=27;z+=5){tree(-32,z,2.7);tree(32,z,2.7)}
  // flowers scatter
  for(let i=0;i<65;i++){const x=(Math.random()-.5)*23,z=(Math.random()-.5)*17;if(z<-2&&Math.abs(x)<5)continue;mesh(new THREE.SphereGeometry(.12,6,6),material([0xffdf46,0xff85b3,0xffffff,0xb99aff][i%4]),x,.12,z)}
  // chicken 3D models and wander
@@ -186,7 +186,7 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  window.syncYoungPopulation=n=>syncGroup(youngList,n,'young',8,14,9,7);
  // Zona carico uova e corsia camion davanti alla porta principale del capannone (pollaio 1).
  const asphalt=material(0x555b58),linePaint=material(0xffd84a),loadingPaint=material(0xf4e7a5);
- const road=mesh(new THREE.PlaneGeometry(50,3.8),asphalt,0,.035,-2.35);road.rotation.x=-Math.PI/2;
+ // Rimossa la corsia interna: area aziendale senza strada centrale.
  // Piazzola di ritiro: segnalata proprio davanti alla porta del capannone.
  const loadingPad=mesh(new THREE.PlaneGeometry(7,3.2),loadingPaint,-3.3,.045,-2.35);loadingPad.rotation.x=-Math.PI/2;
  for(const x of [-6.8,.2])mesh(new THREE.BoxGeometry(.14,.06,3.2),linePaint,x,.08,-2.35);
@@ -204,9 +204,9 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  let truckMoving=false,truckX=-23;window.animateEggTruck=()=>{truck.visible=true;truckMoving=true;truckX=-23;truck.position.set(truckX,0,-2.35)};
  // Strade per i clienti: strada pubblica esterna e vialetto d'ingresso fino al cancello.
  const roadMat=material(0x454a4a),roadStripe=material(0xf4d45c),parkingMat=material(0xb9c5b0);
- const publicRoad=mesh(new THREE.PlaneGeometry(5.5,54),roadMat,-23,.04,0);publicRoad.rotation.x=-Math.PI/2;
- const driveway=mesh(new THREE.PlaneGeometry(10,5.5),roadMat,-17.5,.045,23);driveway.rotation.x=-Math.PI/2; // accesso laterale collegato alla strada
- for(let z=-25;z<=25;z+=4)mesh(new THREE.BoxGeometry(.12,.035,1.8),roadStripe,-23,.075,z);
+ const publicRoad=mesh(new THREE.PlaneGeometry(5.5,70),roadMat,-23,.04,0);publicRoad.rotation.x=-Math.PI/2;
+ // Eliminato il vialetto interno; resta solo la strada esterna sul fianco.
+ for(let z=-32;z<=32;z+=4)mesh(new THREE.BoxGeometry(.12,.035,1.8),roadStripe,-23,.075,z);
  // parcheggio visitatori a lato del vialetto
  mesh(new THREE.PlaneGeometry(10,7),parkingMat,-14,.04,16).rotation.x=-Math.PI/2;
  for(let x=-18;x<=-10;x+=2.5)mesh(new THREE.BoxGeometry(.08,.05,6),white,x,.08,16);
@@ -237,12 +237,12 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  // camera controls
  let drag=false,lastX=0,lastY=0;renderer.domElement.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
  renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;theta-=(e.clientX-lastX)*.006;phi+=(e.clientY-lastY)*.006;lastX=e.clientX;lastY=e.clientY;cameraUpdate()});renderer.domElement.addEventListener('pointerup',()=>drag=false);
- renderer.domElement.addEventListener('wheel',e=>{radius=Math.max(10,Math.min(75,radius+e.deltaY*.025));cameraUpdate()},{passive:true});
+ renderer.domElement.addEventListener('wheel',e=>{radius=Math.max(10,Math.min(110,radius+e.deltaY*.025));cameraUpdate()},{passive:true});
  document.getElementById('zoomIn').addEventListener('click',()=>{radius=Math.max(10,radius-3);cameraUpdate()});
- document.getElementById('zoomOut').addEventListener('click',()=>{radius=Math.min(75,radius+4);cameraUpdate()});
+ document.getElementById('zoomOut').addEventListener('click',()=>{radius=Math.min(110,radius+6);cameraUpdate()});
  cameraUpdate();const clock=new THREE.Clock();
  function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();[...chickenList,...chickList,...youngList].forEach((h,i)=>{h.g.position.x=h.x+Math.sin(t*.45*h.walk+h.phase)*.85;h.g.position.z=h.z+Math.cos(t*.35*h.walk+h.phase)*.7;h.g.rotation.y=Math.sin(t*.25+h.phase)*.35;h.g.position.y=.18+Math.abs(Math.sin(t*5+h.phase))*.035});
- if(truckMoving){truckX+=.12;truck.position.x=truckX;if(truckX>24){truckMoving=false;truck.visible=false}} sheepList.forEach(a=>{a.g.position.x=a.x+Math.sin(t*.2+a.phase)*.22;a.g.position.z=a.z+Math.cos(t*.18+a.phase)*.18});cowList.forEach(a=>{a.g.position.x=a.x+Math.sin(t*.16+a.phase)*.15;a.g.position.z=a.z+Math.cos(t*.14+a.phase)*.12});pigList.forEach(p=>{p.g.position.x=p.x+Math.sin(t*.25+p.phase)*.35;p.g.position.z=p.z+Math.cos(t*.2+p.phase)*.25;p.g.rotation.y=Math.sin(t*.15+p.phase)*.2});visitors.forEach((v,i)=>{v.g.position.x=v.x+Math.sin(t*1.8+v.phase)*.035;v.g.position.z=v.z+Math.sin(t*1.6+v.phase)*.045;v.g.rotation.y=-Math.PI/2+Math.sin(t*.5+v.phase)*.04;v.g.children.forEach((part,j)=>{if(j>=3)part.rotation.x=Math.sin(t*3+v.phase+j)*.12})});customerVehicles.forEach(v=>placeCustomerVehicle(v,t));
+ if(truckMoving){truckX+=.12;truck.position.x=truckX;if(truckX>24){truckMoving=false;truck.visible=false}} sheepList.forEach(a=>{a.g.position.x=a.x+Math.sin(t*.2+a.phase)*.22;a.g.position.z=a.z+Math.cos(t*.18+a.phase)*.18});cowList.forEach(a=>{a.g.position.x=a.x+Math.sin(t*.16+a.phase)*.15;a.g.position.z=a.z+Math.cos(t*.14+a.phase)*.12});horseList.forEach(a=>{a.g.position.x=a.x+Math.sin(t*.18+a.phase)*.2;a.g.position.z=a.z+Math.cos(t*.16+a.phase)*.15});pigList.forEach(p=>{p.g.position.x=p.x+Math.sin(t*.25+p.phase)*.35;p.g.position.z=p.z+Math.cos(t*.2+p.phase)*.25;p.g.rotation.y=Math.sin(t*.15+p.phase)*.2});visitors.forEach((v,i)=>{v.g.position.x=v.x+Math.sin(t*1.8+v.phase)*.035;v.g.position.z=v.z+Math.sin(t*1.6+v.phase)*.045;v.g.rotation.y=-Math.PI/2+Math.sin(t*.5+v.phase)*.04;v.g.children.forEach((part,j)=>{if(j>=3)part.rotation.x=Math.sin(t*3+v.phase+j)*.12})});customerVehicles.forEach(v=>placeCustomerVehicle(v,t));
  renderer.render(scene,camera)}animate();
  addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 })();
@@ -250,15 +250,15 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
 <script>
 (()=>{
  window.addEventListener('error',e=>{const log=document.getElementById('log');if(log)log.textContent='Errore del gioco: '+e.message+' (riprova aggiornando la pagina)'});
- const state={money:2500,hens:100,eggs:0,feed:500,day:1,chicks:0,young:0,coops:1,pigs:0,salumi:20,sheep:0,cows:0,level:1,paused:false};
+ const state={money:2500,hens:100,eggs:0,feed:500,day:1,chicks:0,young:0,coops:1,pigs:0,salumi:20,sheep:0,cows:0,horses:0,level:1,paused:false};
  const el=id=>document.getElementById(id);
  function note(msg){el('log').textContent=msg}
  function update(){
   el('money').textContent='€ '+state.money.toLocaleString('it-IT');
   el('hens').textContent=state.hens;el('eggs').textContent=state.eggs;
-  el('feed').textContent=state.feed+' kg';el('day').textContent=state.day;el('chicks').textContent=state.chicks;el('young').textContent=state.young;el('coops').textContent=state.coops;el('pigs').textContent=state.pigs;el('salumi').textContent=state.salumi;el('sheep').textContent=state.sheep;el('cows').textContent=state.cows;el('level').textContent=state.level;
+  el('feed').textContent=state.feed+' kg';el('day').textContent=state.day;el('chicks').textContent=state.chicks;el('young').textContent=state.young;el('coops').textContent=state.coops;el('pigs').textContent=state.pigs;el('salumi').textContent=state.salumi;el('sheep').textContent=state.sheep;el('cows').textContent=state.cows;el('horses').textContent=state.horses;el('level').textContent=state.level;
   el('buyhens').disabled=state.money<500;el('buyfeed').disabled=state.money<150;
-  el('expand').disabled=state.money<2000;el('buypigs').disabled=state.money<750;el('buysheep').disabled=state.money<600;el('buycows').disabled=state.money<1000;el('growth').disabled=state.money<3000*state.level;
+  el('expand').disabled=state.money<2000;el('buypigs').disabled=state.money<750;el('buysheep').disabled=state.money<600;el('buycows').disabled=state.money<1000;el('buyhorses').disabled=state.money<1400;el('horsemeat').disabled=state.horses<1;el('growth').disabled=state.money<3000*state.level;
   el('pause').textContent=state.paused?'▶ Riprendi':'⏸ Pausa';el('pigcustomer').disabled=state.pigs<1;el('makesalumi').disabled=state.pigs<1;
  }
  el('buyhens').addEventListener('click',()=>{if(state.money<500){note('Cassa insufficiente!');return}state.money-=500;state.hens+=50;if(window.syncChickenPopulation)window.syncChickenPopulation(state.hens);note('Acquistate 50 galline! Nel recinto ora se ne vedono '+Math.min(state.hens,600)+'.');update()});
@@ -272,6 +272,8 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  el('makesalumi').addEventListener('click',()=>{if(state.pigs<1){note('Servono maiali per produrre salumi.');return}state.pigs--;state.salumi+=20;if(window.syncPigPopulation)window.syncPigPopulation(state.pigs);note('🥓 Lavorazione completata: 20 salumi aggiunti al negozio.');update()});
  el('buysheep').addEventListener('click',()=>{if(state.money<600)return note('Cassa insufficiente!');state.money-=600;state.sheep+=3;if(window.syncSheep)window.syncSheep(state.sheep);note('🐑 Acquistate 3 pecore: ora pascolano nel recinto sul retro.');update()});
  el('buycows').addEventListener('click',()=>{if(state.money<1000)return note('Cassa insufficiente!');state.money-=1000;state.cows+=2;if(window.syncCows)window.syncCows(state.cows);note('🐄 Acquistate 2 mucche: inserite nel recinto posteriore.');update()});
+ el('buyhorses').addEventListener('click',()=>{if(state.money<1400)return note('Cassa insufficiente!');state.money-=1400;state.horses+=2;if(window.syncHorsePopulation)window.syncHorsePopulation(state.horses);note('🐎 Acquistati 2 cavalli e portati nella stalla.');update()});
+ el('horsemeat').addEventListener('click',()=>{if(state.horses<1)return note('Non ci sono cavalli disponibili.');state.horses--;state.salumi+=25;if(window.syncHorsePopulation)window.syncHorsePopulation(state.horses);note('🥩 Produzione carne equina: 25 salumi aggiunti alla bottega. Vendita automatica attiva.');update()});
  el('growth').addEventListener('click',()=>{const cost=3000*state.level;if(state.money<cost)return note('Servono €'+cost.toLocaleString('it-IT')+' per il prossimo sviluppo.');state.money-=cost;state.level++;state.hens+=100;state.feed+=500;state.salumi+=30;note('📈 Azienda cresciuta al livello '+state.level+'! +100 galline, +500 kg mangime e +30 salumi.');if(window.syncChickenPopulation)window.syncChickenPopulation(state.hens);update()});
  el('pause').addEventListener('click',()=>{state.paused=!state.paused;note(state.paused?'Simulazione in pausa.':'Simulazione ripresa.');update()});
  setInterval(()=>{if(state.paused)return;state.day++;if(state.sheep>0)state.money+=state.sheep*4;if(state.cows>0)state.money+=state.cows*12;if(state.salumi>0){const sold=Math.min(state.salumi,1+Math.floor(Math.random()*3));state.salumi-=sold;state.money+=sold*25;note('🛍️ Clienti entrati autonomamente nel negozio: venduti '+sold+' salumi. Incasso €'+(sold*25)+'.')}const consumption=Math.ceil((state.hens+state.young)*.12+state.pigs*.8);if(state.feed>=consumption){state.feed-=consumption;const produced=Math.floor(state.hens*.72);state.eggs+=produced;note('Giorno '+state.day+': prodotte '+produced+' uova.')}else{state.feed=0;note('Mangime esaurito! Acquista mangime per riprendere la produzione.')}if(state.chicks>0){const matured=Math.min(state.chicks,Math.max(1,Math.floor(state.chicks/3)));state.chicks-=matured;state.young+=matured;if(window.syncChickPopulation)window.syncChickPopulation(state.chicks);if(window.syncYoungPopulation)window.syncYoungPopulation(state.young);note('🐤 '+matured+' pulcini sono diventati giovani polli e sono passati nel recinto giovani.')}if(state.young>=10){const matured=Math.floor(state.young/10);state.young-=matured*10;state.hens+=matured*10;if(window.syncYoungPopulation)window.syncYoungPopulation(state.young);if(window.syncChickenPopulation)window.syncChickenPopulation(state.hens);note('🐔 '+(matured*10)+' giovani sono diventati galline adulte!')}update()},8000);
