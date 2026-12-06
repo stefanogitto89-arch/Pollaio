@@ -39,32 +39,72 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
 </div>
 <div id="help">🖱️ Trascina per ruotare · Rotella per zoom · Su smartphone: trascina e pizzica</div>
 <style>
-#game{background:linear-gradient(#9ac7df 0 42%,#77a953 42% 100%);display:flex;align-items:center;justify-content:center}
-#farm-scene{position:absolute;inset:0;text-align:center;user-select:none;overflow:hidden}
-#farm-scene small{position:absolute;bottom:9%;left:0;right:0;font-size:clamp(16px,2.5vw,25px);font-weight:900;color:#18371b;text-shadow:0 1px #fff}
-.sun{position:absolute;top:7%;right:12%;font-size:clamp(36px,6vw,75px)}
-.cloud{position:absolute;font-size:clamp(32px,5vw,65px);opacity:.8}.cloud-a{top:12%;left:13%}.cloud-b{top:23%;right:28%}
-.farm-house{position:absolute;top:23%;left:12%;font-size:clamp(55px,10vw,120px);filter:drop-shadow(0 4px 3px #36532c)}
-.farm-house span{display:block;font-size:12px;background:#fff8d8;border-radius:8px;color:#533b20;padding:2px 6px}
-.garden{position:absolute;top:44%;bottom:16%;left:0;right:0;background:linear-gradient(#8bc45b,#4f963c);border-top:5px solid #6f9e48;border-radius:35% 35% 0 0}
-.tree{position:absolute;font-size:clamp(40px,7vw,85px);top:-24%}.tree-a{right:12%}.tree-b{left:4%;top:5%}
-.flowers{position:absolute;bottom:5%;left:5%;right:5%;font-size:clamp(18px,3vw,34px);letter-spacing:8px}
-.chicken-pasture{position:absolute;inset:10% 12% 15%;display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;gap:8px}
-.hen{font-size:clamp(30px,5vw,60px);display:inline-block;animation:peck 2s ease-in-out infinite alternate}
-.hen2,.hen5{animation-delay:.4s}.hen3,.hen6{animation-delay:.8s}.hen4,.hen7{animation-delay:1.2s}
-@keyframes peck{from{transform:translateY(-3px) rotate(-5deg)}to{transform:translateY(5px) rotate(5deg)}}
-.truck{position:absolute;bottom:3%;left:-30%;font-size:clamp(40px,6vw,75px);display:flex;align-items:center;gap:4px;white-space:nowrap;opacity:0}
-.truck span{font-size:11px;background:#fff;border-radius:7px;color:#214322;padding:4px}
-.truck.drive{opacity:1;animation:delivery 5s ease-in-out forwards}
-@keyframes delivery{0%{left:-30%}45%{left:42%}65%{left:42%}100%{left:110%}}
+#game{background:#a9d8f4;overflow:hidden}
+#game canvas{display:block;width:100%;height:100%}
 </style>
-<div id="farm-scene">
- <div class="sun">☀️</div><div class="cloud cloud-a">☁️</div><div class="cloud cloud-b">☁️</div>
- <div class="farm-house">🏡<span>POLLAIO</span></div>
- <div class="garden"><div class="tree tree-a">🌳</div><div class="tree tree-b">🌲</div><div class="flowers">🌼 🌷 🌻 🌼 🌷 🌻</div>
- <div class="chicken-pasture"><span class="hen hen1">🐔</span><span class="hen hen2">🐓</span><span class="hen hen3">🐔</span><span class="hen hen4">🐓</span><span class="hen hen5">🐔</span><span class="hen hen6">🐔</span><span class="hen hen7">🐓</span><span class="hen hen8">🐔</span></div>
- <div class="truck" id="egg-truck">🚚<span>RITIRO UOVA 🥚</span></div>
- </div><small>IL TUO GIARDINO AVICOLO</small></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r160/three.min.js"></script>
+<script>
+(()=>{
+ const host=document.getElementById('game');
+ if(!window.THREE){document.getElementById('log').textContent='Grafica 3D non disponibile: verifica la connessione internet.';return}
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0x9fd5f3);scene.fog=new THREE.Fog(0x9fd5f3,45,95);
+ const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,180);
+ let radius=30,theta=.72,phi=.92;function cameraUpdate(){phi=Math.max(.35,Math.min(1.35,phi));camera.position.set(radius*Math.sin(phi)*Math.sin(theta),radius*Math.cos(phi),radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(0,1.3,0)}
+ const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;host.appendChild(renderer.domElement);
+ scene.add(new THREE.HemisphereLight(0xffffff,0x53743c,2.1));const sun=new THREE.DirectionalLight(0xfff4d6,2.4);sun.position.set(-15,28,12);sun.castShadow=true;scene.add(sun);
+ const material=(color,rough=.85)=>new THREE.MeshStandardMaterial({color,roughness:rough});
+ const grass=material(0x62a944),darkGrass=material(0x4c9137),wood=material(0x98633b),cream=material(0xf0dfbb),red=material(0xa94435),white=material(0xfaf3e3),yellow=material(0xe9b52e),green=material(0x2e7737),black=material(0x302a22);
+ function mesh(geo,mat,x,y,z,parent=scene){const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+ const ground=mesh(new THREE.PlaneGeometry(100,100),grass,0,0,0);ground.rotation.x=-Math.PI/2;
+ // yard fence
+ for(let x=-13;x<=13;x+=1.3){mesh(new THREE.BoxGeometry(.12,.85,.12),wood,x,.42,-10);mesh(new THREE.BoxGeometry(.12,.85,.12),wood,x,.42,10)}
+ for(let z=-10;z<=10;z+=1.3){mesh(new THREE.BoxGeometry(.12,.85,.12),wood,-13,.42,z);mesh(new THREE.BoxGeometry(.12,.85,.12),wood,13,.42,z)}
+ for(const z of [-10,10])for(const y of [.35,.7])mesh(new THREE.BoxGeometry(26,.1,.1),wood,0,y,z);
+ for(const x of [-13,13])for(const y of [.35,.7])mesh(new THREE.BoxGeometry(.1,.1,20),wood,x,y,0);
+ // coop structure
+ const coop=new THREE.Group();scene.add(coop);
+ mesh(new THREE.BoxGeometry(9,3.2,6),cream,0,1.6,-5,coop);
+ mesh(new THREE.BoxGeometry(5,.25,7),red,-2.1,3.35,-5,coop).rotation.z=-.52;
+ mesh(new THREE.BoxGeometry(5,.25,7),red,2.1,3.35,-5,coop).rotation.z=.52;
+ mesh(new THREE.BoxGeometry(1.3,2,.15),wood,-3.3,1,-1.92,coop);
+ for(let i=0;i<5;i++){mesh(new THREE.BoxGeometry(.8,.65,.25),wood,-3.2+i*1.6,.85,-1.65,coop);mesh(new THREE.BoxGeometry(.5,.18,.2),yellow,-3.2+i*1.6,.52,-1.5,coop)}
+ // trees
+ function tree(x,z,scale=1){mesh(new THREE.CylinderGeometry(.22*scale,.35*scale,2*scale,8),wood,x,scale,z);mesh(new THREE.SphereGeometry(1.25*scale,12,10),green,x,2*scale,z);mesh(new THREE.SphereGeometry(.85*scale,10,8),material(0x3e8b3c),x+.45*scale,2.6*scale,z+.15*scale)}
+ tree(-10,-7,1.2);tree(10,-6,1.1);tree(-10,7,1.25);tree(10,7,.9);tree(7,0,.8);
+ // flowers scatter
+ for(let i=0;i<65;i++){const x=(Math.random()-.5)*23,z=(Math.random()-.5)*17;if(z<-2&&Math.abs(x)<5)continue;mesh(new THREE.SphereGeometry(.12,6,6),material([0xffdf46,0xff85b3,0xffffff,0xb99aff][i%4]),x,.12,z)}
+ // chicken 3D models and wander
+ const chickenList=[];
+ function chicken(x,z){const g=new THREE.Group();g.position.set(x,.18,z);scene.add(g);
+ mesh(new THREE.SphereGeometry(.38,12,10),white,0,.42,0,g).scale.set(1.2,.82,1);
+ mesh(new THREE.SphereGeometry(.17,10,8),white,.32,.67,.06,g);
+ mesh(new THREE.ConeGeometry(.075,.18,5),yellow,.49,.65,.06,g).rotation.z=-Math.PI/2;
+ mesh(new THREE.SphereGeometry(.075,8,6),red,.3,.84,.05,g);
+ mesh(new THREE.SphereGeometry(.055,8,6),black,.37,.69,.19,g);
+ for(const s of [-1,1])mesh(new THREE.CylinderGeometry(.025,.025,.2,6),yellow,-.05,.17,s*.14,g);
+ chickenList.push({g,x,z,phase:Math.random()*6.28,walk:Math.random()*.7+.25})}
+ for(let i=0;i<24;i++)chicken((Math.random()-.5)*15,(Math.random()-.5)*13);
+ // egg pickup truck, stylized 3D van
+ const truck=new THREE.Group();scene.add(truck);truck.position.set(-23,.0,7);truck.visible=false;
+ mesh(new THREE.BoxGeometry(3.2,1.1,1.5),material(0xf2f2e8),0,.85,0,truck);
+ mesh(new THREE.BoxGeometry(1.2,1.35,1.45),material(0x3c9bdf),1.5,.95,0,truck);
+ mesh(new THREE.BoxGeometry(.75,.55,.08),material(0x9bdcf7),1.55,1.18,.76,truck);
+ for(const x of [-.9,.9,1.8])for(const z of [-.8,.8])mesh(new THREE.CylinderGeometry(.32,.32,.18,12),black,x,.35,z,truck).rotation.x=Math.PI/2;
+ const label=mesh(new THREE.BoxGeometry(1.8,.55,.05),material(0xffffff),-.25,.95,.78,truck);label.rotation.y=0;
+ // tiny egg crates on truck body
+ for(let i=0;i<4;i++)mesh(new THREE.SphereGeometry(.13,8,6),white,-.7+i*.42,1.48,0,truck);
+ let truckMoving=false,truckX=-23;window.animateEggTruck=()=>{truck.visible=true;truckMoving=true;truckX=-23;truck.position.x=truckX};
+ // camera controls
+ let drag=false,lastX=0,lastY=0;renderer.domElement.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
+ renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;theta-=(e.clientX-lastX)*.006;phi+=(e.clientY-lastY)*.006;lastX=e.clientX;lastY=e.clientY;cameraUpdate()});renderer.domElement.addEventListener('pointerup',()=>drag=false);
+ renderer.domElement.addEventListener('wheel',e=>{radius=Math.max(14,Math.min(48,radius+e.deltaY*.025));cameraUpdate()},{passive:true});
+ cameraUpdate();const clock=new THREE.Clock();
+ function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();chickenList.forEach((h,i)=>{h.g.position.x=h.x+Math.sin(t*.45*h.walk+h.phase)*.85;h.g.position.z=h.z+Math.cos(t*.35*h.walk+h.phase)*.7;h.g.rotation.y=Math.sin(t*.25+h.phase)*.35;h.g.position.y=.18+Math.abs(Math.sin(t*5+h.phase))*.035});
+ if(truckMoving){truckX+=.12;truck.position.x=truckX;if(truckX>24){truckMoving=false;truck.visible=false}}
+ renderer.render(scene,camera)}animate();
+ addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+})();
+</script>
 <script>
 (()=>{
  const state={money:2500,hens:100,eggs:0,feed:500,day:1,expanded:false,paused:false};
@@ -80,7 +120,7 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  }
  el('buyhens').addEventListener('click',()=>{if(state.money<500){note('Cassa insufficiente!');return}state.money-=500;state.hens+=50;note('Acquistate 50 galline! Ora pascolano nel giardino.');update()});
  el('buyfeed').addEventListener('click',()=>{if(state.money<150){note('Cassa insufficiente!');return}state.money-=150;state.feed+=250;note('Comprati 250 kg di mangime.');update()});
- el('sell').addEventListener('click',()=>{if(!state.eggs){note('Non ci sono uova da vendere: attendi la produzione.');return}const n=state.eggs;const gain=Math.round(n*30)/100;state.money+=gain;state.eggs=0;const truck=el('egg-truck');truck.classList.remove('drive');void truck.offsetWidth;truck.classList.add('drive');note('🚚 Il camion è arrivato a ritirare '+n+' uova! Incasso €'+gain.toFixed(2));update()});
+ el('sell').addEventListener('click',()=>{if(!state.eggs){note('Non ci sono uova da vendere: attendi la produzione.');return}const n=state.eggs;const gain=Math.round(n*30)/100;state.money+=gain;state.eggs=0;if(window.animateEggTruck)window.animateEggTruck();note('🚚 Il camion è arrivato a ritirare '+n+' uova! Incasso €'+gain.toFixed(2));update()});
  el('expand').addEventListener('click',()=>{if(state.money<2000||state.expanded){note('Non puoi espandere adesso.');return}state.money-=2000;state.expanded=true;state.hens+=200;note('Giardino e capannone ampliati! +200 galline.');update()});
  el('pause').addEventListener('click',()=>{state.paused=!state.paused;note(state.paused?'Simulazione in pausa.':'Simulazione ripresa.');update()});
  setInterval(()=>{if(state.paused)return;state.day++;const consumption=Math.ceil(state.hens*.12);if(state.feed>=consumption){state.feed-=consumption;const produced=Math.floor(state.hens*.72);state.eggs+=produced;note('Giorno '+state.day+': prodotte '+produced+' uova.')}else{state.feed=0;note('Mangime esaurito! Acquista mangime per riprendere la produzione.')}update()},8000);
