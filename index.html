@@ -716,4 +716,20 @@ body{background:#10231b!important;font-family:Inter,system-ui,-apple-system,"Seg
 #zoomControls button{background:linear-gradient(180deg,#244b42,#0b2425)!important;border-color:#5eaa91!important;box-shadow:0 3px 9px #0007}
 #game canvas{filter:saturate(1.13) contrast(1.04)}
 @media(max-width:600px){#farmBrand{font-size:12px!important}#farmQuickActions{max-width:96vw!important}#quickControlsHandle{font-size:9px!important}}
-</style></body></html>
+</style>
+<style id="farm-controls-edge-layout">
+/* Raggruppa i comandi ai margini, lasciando libera la visuale centrale */
+#farmQuickActions{top:116px!important;left:10px!important;right:auto!important;flex-direction:column!important;align-items:flex-start!important;gap:5px!important;max-width:145px!important;}
+#farmQuickActions button{width:auto!important;max-width:145px!important;padding:7px 9px!important;font-size:11px!important;opacity:.88;box-shadow:0 2px 7px #0006!important;}
+#farmCameraDock{left:10px!important;bottom:10px!important;width:168px!important;opacity:.86;}
+#farmCameraDock button{padding:4px!important;font-size:9px!important;}
+#help{left:10px!important;bottom:190px!important;max-width:168px;font-size:10px!important;opacity:.78;}
+@media(max-width:600px){
+ #farmQuickActions{top:100px!important;left:5px!important;max-width:105px!important;gap:3px!important;}
+ #farmQuickActions button{max-width:105px!important;padding:5px 6px!important;font-size:9px!important;}
+ #farmCameraDock{left:5px!important;bottom:5px!important;width:108px!important;padding:4px!important;}
+ #farmCameraDock small{display:none!important;}
+ #help{left:5px!important;bottom:122px!important;max-width:108px!important;font-size:8px!important;padding:5px!important;}
+}
+</style>
+</body></html>
