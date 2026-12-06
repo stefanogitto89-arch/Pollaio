@@ -830,7 +830,37 @@ body.farm-controls-collapsed #farmQuickActions{display:none!important;}
 </style>
 <button id="farmControlsToggle" type="button" aria-expanded="false" onclick="document.body.classList.toggle('farm-controls-collapsed');this.setAttribute('aria-expanded',String(!document.body.classList.contains('farm-controls-collapsed')));this.textContent=document.body.classList.contains('farm-controls-collapsed')?'☰ Comandi':'✕ Nascondi comandi'">☰ Comandi</button>
 <script id="farm-controls-foldaway-script">document.body.classList.add('farm-controls-collapsed');</script>
-</body></html>
+</body>
+<script id="farm-autonomous-customer-sales">
+(()=> {
+  const panel=document.createElement('div');
+  panel.id='farmSalesPulse';
+  panel.innerHTML='<b>🛍️ BOTTEGA · CLIENTI</b><div id="farmSalesText">Clienti in attesa…</div>';
+  document.body.appendChild(panel);
+  const css=document.createElement('style');
+  css.textContent='#farmSalesPulse{position:fixed;z-index:10012;right:8px;top:8px;width:180px;padding:8px 10px;background:rgba(7,28,24,.88);border:1px solid #d6bd68;border-radius:11px;color:#f7f0d1;font:10px system-ui;box-shadow:0 3px 12px #0007;pointer-events:none}#farmSalesPulse b{display:block;color:#ffe08a;font-size:10px;margin-bottom:3px}#farmSalesText{font-size:9px;line-height:1.35;color:#e5f1dc}@media(max-width:600px){#farmSalesPulse{top:8px;right:5px;width:112px;padding:5px 6px}#farmSalesPulse b{font-size:8px}#farmSalesText{font-size:7px}}';
+  document.head.appendChild(css);
+  let soldEggs=0,soldSalumi=0,soldCrops=0,turn=0;
+  const text=document.getElementById('farmSalesText');
+  function sell(){
+    const s=window.farmGameState;if(!s||s.paused)return;
+    turn++;
+    const staff=s.staff||{}, multiplier=1+Math.max(0,Number(staff.eggs)||0)*.35+Math.max(0,Number(staff.salumi)||0)*.35+Math.max(0,Number(staff.crops)||0)*.35;
+    let cash=0,parts=[];
+    const eggs=Math.min(Math.max(0,Math.floor(Number(s.eggs)||0)),Math.max(1,Math.floor(3*multiplier)));
+    if(eggs){s.eggs-=eggs;cash+=eggs*2.5;soldEggs+=eggs;parts.push('🥚 '+eggs+' × €2,50');}
+    const salumi=Math.min(Math.max(0,Math.floor(Number(s.salumi)||0)),Math.max(1,Math.floor(multiplier)));
+    if(salumi){s.salumi-=salumi;cash+=salumi*8;soldSalumi+=salumi;parts.push('🥓 '+salumi+' × €8');}
+    const crops=Math.min(Math.max(0,Math.floor(Number(s.agri)||0)),Math.max(1,Math.floor(2*multiplier)));
+    if(crops){s.agri-=crops;cash+=crops*4;soldCrops+=crops;parts.push('🌱 '+crops+' × €4');}
+    if(cash>0){s.money+=cash;if(window.farmGameUpdate)window.farmGameUpdate();if(window.saveFarmGame)window.saveFarmGame();text.innerHTML='Vendita automatica: <b>+€'+cash.toLocaleString('it-IT',{maximumFractionDigits:2})+'</b><br>'+parts.join(' · ')+'<br>Totale venduto: '+soldEggs+' uova, '+soldSalumi+' salumi, '+soldCrops+' raccolti';}
+    else text.textContent='Clienti presenti, ma scorte esaurite. Produci uova, salumi o raccolto.';
+    const customers=window.farmShopCustomers||[];customers.forEach((g,i)=>{g.visible=(turn%4!==3)||i===turn%3;});
+  }
+  setInterval(sell,12000);
+})();
+</script>
+</html>
 <style id="mobile-farm-layout-v2">
 /* Mobile-first layout: HUD in one compact scrollable strip, controls kept to the edges. */
 @media(max-width:600px){
