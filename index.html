@@ -583,3 +583,17 @@ mesh(new THREE.BoxGeometry(8.7,.65,.75),signBoard,0,3.55,0,gateGroup);farmLabel(
  handle.addEventListener('pointerup',end);handle.addEventListener('pointercancel',end);
 })();
 </script>
+
+<style id="purchase-menu-visible-fix">
+/* Menu acquisti: contenuto sempre raggiungibile con scroll e non coperto dai pannelli laterali. */
+#panel{z-index:10020!important;position:fixed!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-content:flex-start!important;align-items:flex-start!important;gap:7px!important;left:8px!important;right:8px!important;bottom:8px!important;top:auto!important;width:auto!important;max-height:43vh!important;overflow-y:auto!important;overflow-x:hidden!important;padding:10px!important;background:rgba(5,20,22,.96)!important;border:2px solid #d5b95e!important;border-radius:13px!important;scrollbar-width:thin!important;overscroll-behavior:contain!important}
+#panel h1,#panel>p{flex:0 0 100%!important;width:100%!important}
+#panel>button{flex:1 1 125px!important;width:auto!important;max-width:230px!important;min-height:38px!important;margin:0!important;white-space:normal!important}
+#panel>div{flex:1 1 220px!important;max-width:100%!important;max-height:35vh!important;overflow-y:auto!important;min-width:0!important}
+#panel>div[style*="background:#3d5a35"]{flex:1 1 240px!important;max-width:100%!important;max-height:34vh!important;overflow-y:auto!important}
+#panel>div[style*="background:#3d5a35"] button{width:100%!important}
+#panel #log{flex:0 0 100%!important;width:100%!important;max-height:42px!important}
+@media(min-width:1000px){#panel{left:165px!important;right:230px!important;max-height:38vh!important;bottom:8px!important}}
+@media(max-width:999px){#panel{left:5px!important;right:5px!important;bottom:5px!important;max-height:48vh!important;padding:7px!important;gap:5px!important}#panel>button{flex:1 1 105px!important;max-width:none!important;font-size:11px!important;padding:7px 5px!important}}
+@media(max-width:600px){#panel{left:5px!important;right:5px!important;bottom:5px!important;width:auto!important;max-height:54vh!important;max-width:none!important}#panel h1{font-size:13px!important}#panel>p{font-size:10px!important}#panel>button{flex:1 1 42%!important;min-width:0!important;max-width:none!important;font-size:10px!important}#panel>div{flex:1 1 100%!important;max-height:35vh!important}#help{z-index:2!important}}
+</style>
