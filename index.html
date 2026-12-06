@@ -29,6 +29,13 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  #help{bottom:calc(34vh + 18px);}
 }
 </style>
+
+<style>
+/* HUD numerico stabile: evita che i riquadri oscillino quando cambiano le cifre. */
+#hud .stat{flex:0 0 132px;width:132px;min-width:132px;max-width:132px;overflow:hidden;white-space:nowrap;}
+#hud .stat b{width:100%;min-height:1.35em;overflow:hidden;text-overflow:clip;white-space:nowrap;font-variant-numeric:tabular-nums;}
+@media(max-width:600px){#hud .stat{flex:0 0 65px;width:65px;min-width:65px;max-width:65px;padding:4px 5px;}#hud .stat b{font-size:12px;font-variant-numeric:tabular-nums;}}
+</style>
 </head>
 <body>
 <div id="game"></div>
