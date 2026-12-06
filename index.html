@@ -947,3 +947,5 @@ body.farm-controls-collapsed #farmQuickActions{display:none!important;}
  const oldNew=window.newFarmGame;if(oldNew)window.newFarmGame=function(){localStorage.removeItem('farmUnlockedStations360');oldNew();};
 })();
 </script>
+
+<script id="farm-safe-autosave">(()=>{let last=0;function safeSave(){if(!window.farmGameState||!window.saveFarmGame)return;const now=Date.now();if(now-last<8000)return;last=now;window.saveFarmGame()}setInterval(safeSave,45000);window.addEventListener('pagehide',safeSave);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')safeSave()})})();</script>
