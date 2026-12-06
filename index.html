@@ -14,7 +14,7 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
 #help{position:fixed;bottom:12px;left:12px;z-index:3;background:#17231bdc;border-radius:10px;padding:8px 12px;font-size:12px;color:#dce4d5}
 @media(max-width:600px){#panel{top:auto;bottom:62px;right:10px;width:190px;padding:10px}#hud{right:210px;gap:5px}.stat{min-width:80px;padding:6px 8px}.stat b{font-size:15px}#help{max-width:calc(100vw - 220px)}}
 #game{z-index:0}
-#panel{z-index:10;pointer-events:auto}
+#panel{z-index:9999;pointer-events:auto;position:fixed}#panel button{position:relative;z-index:10000;pointer-events:auto;touch-action: manipulation}
 #hud{z-index:5;pointer-events:none}
 </style>
 </head>
@@ -225,6 +225,7 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
 </script>
 <script>
 (()=>{
+ window.addEventListener('error',e=>{const log=document.getElementById('log');if(log)log.textContent='Errore del gioco: '+e.message+' (riprova aggiornando la pagina)'});
  const state={money:2500,hens:100,eggs:0,feed:500,day:1,chicks:0,young:0,coops:1,pigs:0,paused:false};
  const el=id=>document.getElementById(id);
  function note(msg){el('log').textContent=msg}
