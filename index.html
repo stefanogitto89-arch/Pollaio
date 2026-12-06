@@ -136,8 +136,16 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  }
  window.syncChickPopulation=n=>syncGroup(chickList,n,'chick',-8,14,9,7);
  window.syncYoungPopulation=n=>syncGroup(youngList,n,'young',8,14,9,7);
- // egg pickup truck, stylized 3D van
- const truck=new THREE.Group();scene.add(truck);truck.position.set(-23,.0,7);truck.visible=false;
+ // Zona carico uova e corsia camion davanti alla porta principale del capannone (pollaio 1).
+ const asphalt=material(0x555b58),linePaint=material(0xffd84a),loadingPaint=material(0xf4e7a5);
+ const road=mesh(new THREE.PlaneGeometry(50,3.8),asphalt,0,.035,-2.35);road.rotation.x=-Math.PI/2;
+ // Piazzola di ritiro: segnalata proprio davanti alla porta del capannone.
+ const loadingPad=mesh(new THREE.PlaneGeometry(7,3.2),loadingPaint,-3.3,.045,-2.35);loadingPad.rotation.x=-Math.PI/2;
+ for(const x of [-6.8,.2])mesh(new THREE.BoxGeometry(.14,.06,3.2),linePaint,x,.08,-2.35);
+ for(const z of [-3.95,-.75])mesh(new THREE.BoxGeometry(7,.06,.14),linePaint,-3.3,.08,z);
+ // frecce direzionali lungo la corsia
+ for(const x of [-18,-12,-6,0,6,12,18]){const arrow=mesh(new THREE.ConeGeometry(.28,.8,4),linePaint,x,.09,-2.35);arrow.rotation.z=-Math.PI/2;}
+ const truck=new THREE.Group();scene.add(truck);truck.position.set(-23,.0,-2.35);truck.visible=false;
  mesh(new THREE.BoxGeometry(3.2,1.1,1.5),material(0xf2f2e8),0,.85,0,truck);
  mesh(new THREE.BoxGeometry(1.2,1.35,1.45),material(0x3c9bdf),1.5,.95,0,truck);
  mesh(new THREE.BoxGeometry(.75,.55,.08),material(0x9bdcf7),1.55,1.18,.76,truck);
@@ -145,7 +153,7 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  const label=mesh(new THREE.BoxGeometry(1.8,.55,.05),material(0xffffff),-.25,.95,.78,truck);label.rotation.y=0;
  // tiny egg crates on truck body
  for(let i=0;i<4;i++)mesh(new THREE.SphereGeometry(.13,8,6),white,-.7+i*.42,1.48,0,truck);
- let truckMoving=false,truckX=-23;window.animateEggTruck=()=>{truck.visible=true;truckMoving=true;truckX=-23;truck.position.x=truckX};
+ let truckMoving=false,truckX=-23;window.animateEggTruck=()=>{truck.visible=true;truckMoving=true;truckX=-23;truck.position.set(truckX,0,-2.35)};
  // camera controls
  let drag=false,lastX=0,lastY=0;renderer.domElement.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
  renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;theta-=(e.clientX-lastX)*.006;phi+=(e.clientY-lastY)*.006;lastX=e.clientX;lastY=e.clientY;cameraUpdate()});renderer.domElement.addEventListener('pointerup',()=>drag=false);
