@@ -196,6 +196,10 @@ mesh(new THREE.BoxGeometry(8.7,.65,.75),signBoard,0,3.55,0,gateGroup);farmLabel(
   mesh(new THREE.BoxGeometry(5*s,.25*s,7*s),red,2.1*s,3.35*s,0,g).rotation.z=.52;
   mesh(new THREE.BoxGeometry(1.3*s,2*s,.15*s),wood,-3.3*s,1*s,1.55*s,g);
   for(let i=0;i<5;i++){mesh(new THREE.BoxGeometry(.8*s,.65*s,.25*s),wood,-3.2*s+i*1.6*s,.85*s,1.7*s,g);mesh(new THREE.BoxGeometry(.5*s,.18*s,.2*s),yellow,-3.2*s+i*1.6*s,.52*s,1.85*s,g)}
+  // Recinto in legno dedicato: ogni nuovo pollaio riceve una recinzione visibile.
+  const fenceMat=material(0x8b6038),fenceX=6*s,fenceZ=4.5*s;
+  for(const x of [-fenceX,fenceX]){mesh(new THREE.BoxGeometry(.16*s,1.05*s,.16*s),fenceMat,x,.52*s,-fenceZ,g);mesh(new THREE.BoxGeometry(.16*s,1.05*s,.16*s),fenceMat,x,.52*s,fenceZ,g);mesh(new THREE.BoxGeometry(.12*s,.12*s,2*fenceZ),fenceMat,x,.38*s,0,g);mesh(new THREE.BoxGeometry(.12*s,.12*s,2*fenceZ),fenceMat,x,.78*s,0,g)}
+  for(const z of [-fenceZ,fenceZ]){mesh(new THREE.BoxGeometry(2*fenceX,1.05*s,.16*s),fenceMat,0,.52*s,z,g);mesh(new THREE.BoxGeometry(2*fenceX,.12*s,.12*s),fenceMat,0,.38*s,z,g);mesh(new THREE.BoxGeometry(2*fenceX,.12*s,.12*s),fenceMat,0,.78*s,z,g)}
   coopList.push(g);return g;
  }
  buildCoop(1);
