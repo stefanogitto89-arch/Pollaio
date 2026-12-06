@@ -229,7 +229,9 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  // camera controls
  let drag=false,lastX=0,lastY=0;renderer.domElement.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
  renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;theta-=(e.clientX-lastX)*.006;phi+=(e.clientY-lastY)*.006;lastX=e.clientX;lastY=e.clientY;cameraUpdate()});renderer.domElement.addEventListener('pointerup',()=>drag=false);
- renderer.domElement.addEventListener('wheel',e=>{radius=Math.max(10,Math.min(75,radius+e.deltaY*.025));cameraUpdate()},{passive:true});\n document.getElementById('zoomIn').addEventListener('click',()=>{radius=Math.max(10,radius-3);cameraUpdate()});\n document.getElementById('zoomOut').addEventListener('click',()=>{radius=Math.min(75,radius+4);cameraUpdate()});
+ renderer.domElement.addEventListener('wheel',e=>{radius=Math.max(10,Math.min(75,radius+e.deltaY*.025));cameraUpdate()},{passive:true});
+ document.getElementById('zoomIn').addEventListener('click',()=>{radius=Math.max(10,radius-3);cameraUpdate()});
+ document.getElementById('zoomOut').addEventListener('click',()=>{radius=Math.min(75,radius+4);cameraUpdate()});
  cameraUpdate();const clock=new THREE.Clock();
  function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();[...chickenList,...chickList,...youngList].forEach((h,i)=>{h.g.position.x=h.x+Math.sin(t*.45*h.walk+h.phase)*.85;h.g.position.z=h.z+Math.cos(t*.35*h.walk+h.phase)*.7;h.g.rotation.y=Math.sin(t*.25+h.phase)*.35;h.g.position.y=.18+Math.abs(Math.sin(t*5+h.phase))*.035});
  if(truckMoving){truckX+=.12;truck.position.x=truckX;if(truckX>24){truckMoving=false;truck.visible=false}} pigList.forEach(p=>{p.g.position.x=p.x+Math.sin(t*.25+p.phase)*.35;p.g.position.z=p.z+Math.cos(t*.2+p.phase)*.25;p.g.rotation.y=Math.sin(t*.15+p.phase)*.2});visitors.forEach(v=>{v.g.position.x=v.x+Math.sin(t*.2+v.phase)*.18;v.g.rotation.y=Math.sin(t*.12+v.phase)*.15});customerVehicles.forEach(v=>placeCustomerVehicle(v,t));
