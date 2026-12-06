@@ -287,7 +287,9 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
 <script>
 (()=>{
  window.addEventListener('error',e=>{const log=document.getElementById('log');if(log)log.textContent='Errore del gioco: '+e.message+' (riprova aggiornando la pagina)'});
- let gameClockMinutes=360;\n setInterval(()=>{if(state.paused)return;gameClockMinutes+=60;if(gameClockMinutes>=1320)gameClockMinutes=360;const hh=String(Math.floor(gameClockMinutes/60)).padStart(2,'0'),mm=String(gameClockMinutes%60).padStart(2,'0');el('gameClock').textContent=hh+':'+mm;},500);\n const state={money:2500,hens:100,eggs:0,feed:500,day:1,chicks:0,young:0,coops:1,pigs:0,salumi:20,sheep:0,cows:0,horses:0,cowMilkSold:0,sheepMilkSold:0,woolSold:0,meatSold:0,level:1,paused:false,workers:0,automationOn:false,pigFraction:0,horseFraction:0};
+ let gameClockMinutes=360;
+ setInterval(()=>{if(state.paused)return;gameClockMinutes+=60;if(gameClockMinutes>=1320)gameClockMinutes=360;const hh=String(Math.floor(gameClockMinutes/60)).padStart(2,'0'),mm=String(gameClockMinutes%60).padStart(2,'0');el('gameClock').textContent=hh+':'+mm;},500);
+ const state={money:2500,hens:100,eggs:0,feed:500,day:1,chicks:0,young:0,coops:1,pigs:0,salumi:20,sheep:0,cows:0,horses:0,cowMilkSold:0,sheepMilkSold:0,woolSold:0,meatSold:0,level:1,paused:false,workers:0,automationOn:false,pigFraction:0,horseFraction:0};
  const el=id=>document.getElementById(id);
  function note(msg){el('log').textContent=msg}
  const animatedStats={};
