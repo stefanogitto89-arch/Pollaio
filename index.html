@@ -548,6 +548,7 @@ mesh(new THREE.BoxGeometry(8.7,.65,.75),signBoard,0,3.55,0,gateGroup);farmLabel(
  if(window.farmAvatarFollow){targetX=farmAvatar.position.x;targetZ=farmAvatar.position.z;cameraUpdate();}
  };
  window.farmAvatarFollow=true;
+ window.farmAvatarGoToSelected=function(){const id=document.getElementById('avatarDestination').value;const s=farmStations.find(x=>x.id===id);if(!s)return; if(window.avatarAutoWalk)clearInterval(window.avatarAutoWalk);status.textContent='🚶 In cammino verso '+s.name+'…';window.avatarAutoWalk=setInterval(()=>{const dx=s.x-farmAvatar.position.x,dz=s.z-farmAvatar.position.z,d=Math.hypot(dx,dz);if(d<2.1){clearInterval(window.avatarAutoWalk);window.avatarAutoWalk=null;status.textContent='📍 Sei arrivato a '+s.name+'. Premi Interagisci.';return;}window.farmAvatarMove(dx,dz);},100);};
  window.farmAvatarToggleFollow=function(){window.farmAvatarFollow=!window.farmAvatarFollow;const b=document.getElementById('avatarFollow');if(b)b.textContent=window.farmAvatarFollow?'🎥 Segui personaggio':'🎥 Segui: OFF';};
  window.farmAvatarNearby=function(){let best=null,dist=Infinity;farmStations.forEach(s=>{const d=Math.hypot(farmAvatar.position.x-s.x,farmAvatar.position.z-s.z);if(d<dist){best=s;dist=d}});return dist<4.2?{station:best,distance:dist}:null;};
  window.farmAvatarStations=farmStations;
@@ -878,6 +879,7 @@ body.farm-controls-collapsed #farmQuickActions{display:none!important;}
 <div id="avatarPanel">
  <div class="avTitle">🧑‍🌾 IL TUO PERSONAGGIO</div>
  <div id="avatarPad"><span></span><button onclick="farmAvatarMove(0,-1)">▲</button><span></span><button onclick="farmAvatarMove(-1,0)">◀</button><button onclick="farmAvatarMove(0,1)">▼</button><button onclick="farmAvatarMove(1,0)">▶</button></div>
+ <div style="display:flex;gap:3px;margin:4px 0"><select id="avatarDestination" style="min-width:0;flex:1;background:#17302b;color:#fff;border:1px solid #6ab29a;border-radius:6px;font-size:9px;padding:4px"><option value="eggs">🥚 Postazione uova</option><option value="crops">🌱 Serre</option><option value="animals">🐄 Allevamenti</option><option value="salumi">🥓 Bottega</option></select><button onclick="farmAvatarGoToSelected()" style="padding:4px!important;width:auto!important;font-size:9px!important">Vai</button></div>
  <div id="avatarStatus">Muoviti lungo i viali e avvicinati alle postazioni</div>
  <button id="avatarInteract" onclick="farmAvatarInteract()">🔎 Interagisci</button>
  <button id="avatarFollow" onclick="farmAvatarToggleFollow()">🎥 Segui personaggio</button>
@@ -894,7 +896,7 @@ body.farm-controls-collapsed #farmQuickActions{display:none!important;}
    return;
   }
   if(window.farmGameState.money<s.cost){status.textContent='💶 Cassa insufficiente. Servono €'+s.cost.toLocaleString('it-IT')+' per sbloccare '+s.name+'.';return}
-  if(!confirm(s.emoji+' Sbloccare '+s.name+' per €'+s.cost.toLocaleString('it-IT')+'?\n\nLa postazione assume un dipendente (€500 iniziali, €50/giorno) e lo assegna alla linea.'))return;
+  if(!confirm(s.emoji+' Sbloccare '+s.name+' per €'+s.cost.toLocaleString('it-IT')+'?\n\nLa postazione sblocca e assegna un dipendente alla linea (€50/giorno di stipendio).'))return;
   const assigned=Object.values(window.farmGameState.staff).reduce((a,b)=>a+Number(b||0),0);
   if(assigned>=window.farmGameState.workers){window.farmGameState.staff[s.skill]=Number(window.farmGameState.staff[s.skill]||0)+1;window.farmGameState.workers++;}
   else {window.farmGameState.workers++;window.farmGameState.staff[s.skill]=Number(window.farmGameState.staff[s.skill]||0)+1;}
