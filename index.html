@@ -564,3 +564,22 @@ mesh(new THREE.BoxGeometry(8.7,.65,.75),signBoard,0,3.55,0,gateGroup);farmLabel(
 </style>
 
 <style id="hide-production-tips-panel">#productionTips{display:none!important;visibility:hidden!important}</style>
+
+<style id="movable-quick-controls">
+#farmQuickActions{touch-action:auto!important;display:flex!important;flex-wrap:wrap!important;max-width:min(94vw,620px)!important;align-items:center!important;justify-content:flex-end!important;background:rgba(8,18,19,.78)!important;border:1px solid #d6bd73!important;border-radius:12px!important;padding:7px!important;backdrop-filter:blur(5px)!important}
+#farmQuickActions #quickControlsHandle{flex:0 0 100%!important;width:100%!important;cursor:grab!important;touch-action:none!important;text-align:center!important;color:#fff!important;background:#34484a!important;border-radius:7px!important;padding:5px!important;font-weight:800!important;font-size:11px!important;user-select:none!important}
+#farmQuickActions #quickControlsHandle:active{cursor:grabbing!important}
+@media(max-width:600px){#farmQuickActions{max-width:95vw!important;flex-direction:row!important;align-items:center!important;}}
+</style>
+<script id="draggable-quick-controls">
+(function(){
+ const box=document.getElementById('farmQuickActions');if(!box)return;
+ const handle=document.createElement('div');handle.id='quickControlsHandle';handle.textContent='↔↕ TRASCINA QUI PER SPOSTARE I TASTI';box.insertBefore(handle,box.firstChild);
+ try{const p=JSON.parse(localStorage.getItem('farmQuickControlsPosition')||'null');if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y)){box.style.left=p.x+'px';box.style.top=p.y+'px';box.style.right='auto';}}catch(e){}
+ let dragging=false,sx=0,sy=0,bx=0,by=0;
+ handle.addEventListener('pointerdown',function(e){dragging=true;sx=e.clientX;sy=e.clientY;const r=box.getBoundingClientRect();bx=r.left;by=r.top;handle.setPointerCapture(e.pointerId);e.preventDefault();});
+ handle.addEventListener('pointermove',function(e){if(!dragging)return;const x=Math.max(0,Math.min(window.innerWidth-box.offsetWidth,bx+e.clientX-sx));const y=Math.max(0,Math.min(window.innerHeight-box.offsetHeight,by+e.clientY-sy));box.style.left=x+'px';box.style.top=y+'px';box.style.right='auto';});
+ function end(){if(!dragging)return;dragging=false;try{const r=box.getBoundingClientRect();localStorage.setItem('farmQuickControlsPosition',JSON.stringify({x:r.left,y:r.top}));}catch(e){}}
+ handle.addEventListener('pointerup',end);handle.addEventListener('pointercancel',end);
+})();
+</script>
