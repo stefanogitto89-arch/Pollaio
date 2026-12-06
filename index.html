@@ -150,6 +150,9 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  mesh(new THREE.BoxGeometry(3.6,.65,.16),red,0,2.65,2.58,shop);
  mesh(new THREE.BoxGeometry(2.2,1.05,.12),material(0x9bdcf7,.3),1.15,1.35,2.56,shop);
  for(let i=0;i<4;i++){mesh(new THREE.BoxGeometry(.55,.35,.45),wood,-1.4+i*.8,.65,1.25,shop);mesh(new THREE.SphereGeometry(.18,8,6),material(0xb84b3c),-1.4+i*.8,.92,1.25,shop)}
+ // Piazzale pedonale davanti alla bottega: clienti in fila, lontani dalla strada dei veicoli.
+ const sidewalk=mesh(new THREE.PlaneGeometry(10,5),material(0xc5c6b8),-18.5,.045,5.5);sidewalk.rotation.x=-Math.PI/2;
+ for(let x=-23;x<=-14;x+=3)mesh(new THREE.BoxGeometry(.12,.04,.12),material(0xeee7d2),x,.07,3.2);
  const visitors=[];
  function makeVisitor(x,z,color){
   const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
@@ -160,7 +163,8 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
   for(const sx of [-.3,.3])mesh(new THREE.CylinderGeometry(.055,.06,.5,6),skin,sx,.98,0,g);
   visitors.push({g,x,z,phase:Math.random()*6.28});
  }
- makeVisitor(-20.1,3.4,0x356fce);makeVisitor(-20.1,1.9,0xd94a3f);makeVisitor(-20.1,.4,0xe9b83b);
+ // Una piccola fila di clienti davanti all'ingresso della bottega.
+ makeVisitor(-20.1,3.4,0x356fce);makeVisitor(-20.1,1.9,0xd94a3f);makeVisitor(-20.1,.4,0xe9b83b);makeVisitor(-20.1,4.8,0x4c9b62);makeVisitor(-20.1,6.2,0x8b65b5);makeVisitor(-20.1,7.6,0xe58a42);
 
 
  // Recinti dedicati ai pulcini e ai polli giovani: separati dal gruppo adulto.
