@@ -70,15 +70,21 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
 (()=>{
  const host=document.getElementById('game');
  if(!window.THREE){document.getElementById('log').textContent='Grafica 3D non disponibile: verifica la connessione internet.';return}
- const scene=new THREE.Scene();scene.background=new THREE.Color(0x9fd5f3);scene.fog=new THREE.Fog(0x9fd5f3,110,220);
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0x9fd5f3);scene.fog=new THREE.Fog(0xb7d9e8,125,245);
  const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,180);
  let radius=40,theta=.72,phi=.92;function cameraUpdate(){phi=Math.max(.35,Math.min(1.35,phi));camera.position.set(radius*Math.sin(phi)*Math.sin(theta),radius*Math.cos(phi),radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(0,1.3,0)}
- const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,2.25));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=false;host.appendChild(renderer.domElement);
- scene.add(new THREE.HemisphereLight(0xffffff,0x53743c,2.1));const sun=new THREE.DirectionalLight(0xfff4d6,2.4);sun.position.set(-15,28,12);sun.castShadow=false;scene.add(sun);
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;host.appendChild(renderer.domElement);
+ scene.add(new THREE.HemisphereLight(0xeaf6ff,0x526b35,1.65));const sun=new THREE.DirectionalLight(0xfff0cf,2.35);sun.position.set(-18,32,16);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-38;sun.shadow.camera.right=38;sun.shadow.camera.top=38;sun.shadow.camera.bottom=-38;sun.shadow.camera.near=1;sun.shadow.camera.far=90;sun.shadow.bias=-0.00035;sun.shadow.normalBias=0.025;scene.add(sun);
  const material=(color,rough=.85)=>new THREE.MeshStandardMaterial({color,roughness:rough});
  const grass=material(0x62a944),darkGrass=material(0x4c9137),wood=material(0x98633b),cream=material(0xf0dfbb),red=material(0xa94435),white=material(0xfaf3e3),yellow=material(0xe9b52e),green=material(0x2e7737),black=material(0x302a22);
  function mesh(geo,mat,x,y,z,parent=scene){const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
  const ground=mesh(new THREE.PlaneGeometry(100,100),grass,0,0,0);ground.rotation.x=-Math.PI/2;
+ // Stradine agricole in terra battuta, con bordi morbidi per dare profondità al cortile.
+ const pathMat=material(0xb99b72),pathEdge=material(0x8b7658);
+ mesh(new THREE.BoxGeometry(5.2,.045,48),pathEdge,18,.035,0);mesh(new THREE.BoxGeometry(4.5,.055,48),pathMat,18,.06,0);
+ mesh(new THREE.BoxGeometry(42,.045,4.2),pathEdge,0,.035,13);mesh(new THREE.BoxGeometry(41,.055,3.5),pathMat,0,.06,13);
+ // Piccole chiazze di terreno lavorato vicino alla serra.
+ const tilled=material(0x795b3b);mesh(new THREE.BoxGeometry(9,.04,7),tilled,0,.035,-25);
  // yard fence
  for(let x=-13;x<=13;x+=1.3){mesh(new THREE.BoxGeometry(.12,.85,.12),wood,x,.42,-10);mesh(new THREE.BoxGeometry(.12,.85,.12),wood,x,.42,10)}
  for(let z=-10;z<=10;z+=1.3){mesh(new THREE.BoxGeometry(.12,.85,.12),wood,-13,.42,z);mesh(new THREE.BoxGeometry(.12,.85,.12),wood,13,.42,z)}
