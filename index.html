@@ -140,6 +140,18 @@ window.toggleFullAutomation=function(){const ids=['staffEggs','staffCrops','staf
  const grass=material(0x62a944),darkGrass=material(0x4c9137),wood=material(0x98633b),cream=material(0xf0dfbb),red=material(0xa94435),white=material(0xfaf3e3),yellow=material(0xe9b52e),green=material(0x2e7737),black=material(0x302a22);
  function mesh(geo,mat,x,y,z,parent=scene){const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
  const ground=mesh(new THREE.PlaneGeometry(100,100),grass,0,0,0);ground.rotation.x=-Math.PI/2;
+
+ // Disposizione più ampia: distanzia gli elementi della fattoria senza ingrandire gli edifici.
+ (function farmWideLayoutScale(){
+  const spacing=1.38;
+  ground.scale.set(spacing,1,spacing);
+  scene.fog.near=125*spacing;scene.fog.far=245*spacing;
+  const originalAdd=scene.add.bind(scene);
+  scene.add=function(...objects){objects.forEach(o=>{if(o&&o.position){o.position.x*=spacing;o.position.z*=spacing;}});return originalAdd(...objects)};
+  const originalFocus=window.focusFarmZone;
+  window.focusFarmZone=function(zone){originalFocus(zone);targetX*=spacing;targetZ*=spacing;radius*=spacing;cameraUpdate();};
+  radius=66*spacing;cameraUpdate();
+ })();
  // Scenografia di contorno: alberi, cespugli e aiuole per dare profondità al paesaggio.
  (function addFarmLandscape(){
    const trunkMat=material(0x765033),leafMat=material(0x2d7136),leafLight=material(0x4c963f),bushMat=material(0x397d36),stoneMat=material(0x9b9b82);
