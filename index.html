@@ -111,6 +111,39 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  mesh(new THREE.BoxGeometry(42,.045,4.2),pathEdge,0,.035,13);mesh(new THREE.BoxGeometry(41,.055,3.5),pathMat,0,.06,13);
  // Piccole chiazze di terreno lavorato vicino alla serra.
  const tilled=material(0x795b3b);mesh(new THREE.BoxGeometry(9,.04,7),tilled,0,.035,-25);
+// === EDIFICI 3D DETTAGLIATI DELLA FATTORIA ===
+const buildingCream=material(0xe8dfc7),roofTile=material(0x9e4437),steel=material(0x9aa9ad,.42),signBoard=material(0x6a3d20);
+function farmLabel(text,x,y,z,width=4.8){
+ const canvas=document.createElement('canvas');canvas.width=512;canvas.height=160;const ctx=canvas.getContext('2d');
+ ctx.fillStyle='rgba(255,245,213,.96)';ctx.strokeStyle='#6b4a25';ctx.lineWidth=8;ctx.beginPath();ctx.roundRect(8,8,496,144,28);ctx.fill();ctx.stroke();
+ ctx.fillStyle='#28351f';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 42px Arial';ctx.fillText(text,256,80);
+ const tex=new THREE.CanvasTexture(canvas);const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));sprite.scale.set(width,width*.34,1);sprite.position.set(x,y,z);scene.add(sprite);return sprite;
+}
+function productionSilo(x,z,height=5){
+ const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+ mesh(new THREE.CylinderGeometry(.9,.95,height,16),steel,0,height/2,0,g);
+ mesh(new THREE.CylinderGeometry(.95,.05,.9,16),steel,0,height+.45,0,g);
+ mesh(new THREE.CylinderGeometry(.98,.98,.18,16),material(0x77888b),0,.12,0,g);
+ mesh(new THREE.BoxGeometry(.14,height*.7,.14),material(0x66787a),.72,height*.48,.72,g);
+ farmLabel('SILO MANGIME',x,height+1.6,z,3.2);
+}
+productionSilo(-8,-18,5.2);productionSilo(-5.6,-18,4.6);productionSilo(-3.2,-18,5.6);
+function farmWarehouse(x,z,label,accent=roofTile){
+ const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+ mesh(new THREE.BoxGeometry(7,3.1,5),buildingCream,0,1.55,0,g);
+ mesh(new THREE.BoxGeometry(4,.22,5.6),accent,-1.7,3.25,0,g).rotation.z=-.48;
+ mesh(new THREE.BoxGeometry(4,.22,5.6),accent,1.7,3.25,0,g).rotation.z=.48;
+ mesh(new THREE.BoxGeometry(2.1,2.35,.18),wood,0,1.18,2.58,g);
+ mesh(new THREE.BoxGeometry(1.7,1.6,.1),material(0x6e8b8b),0,1.2,2.7,g);
+ for(const x0 of [-2.7,2.7])mesh(new THREE.BoxGeometry(.18,2.9,.18),wood,x0,1.45,2.53,g);
+ for(let i=0;i<3;i++){mesh(new THREE.BoxGeometry(.8,.65,.7),material(0xb78a52),-2+i*2,.4,1.55,g);mesh(new THREE.BoxGeometry(.8,.65,.7),material(0xb78a52),-2+i*2,.4,-1.3,g)}
+ farmLabel(label,x,4.55,z,4.2);return g;
+}
+farmWarehouse(6,-18,'MAGAZZINO');farmWarehouse(14,-18,'CASEIFICIO',material(0x557cbd));farmWarehouse(22,-18,'LABORATORIO SALUMI',material(0x9b5438));
+const gateGroup=new THREE.Group();gateGroup.position.set(0,0,20);scene.add(gateGroup);
+mesh(new THREE.BoxGeometry(.55,3.4,.65),material(0xd8c49a),-4,1.7,0,gateGroup);mesh(new THREE.BoxGeometry(.55,3.4,.65),material(0xd8c49a),4,1.7,0,gateGroup);
+mesh(new THREE.BoxGeometry(8.7,.65,.75),signBoard,0,3.55,0,gateGroup);farmLabel('LA FATTORIA 360°',0,4.3,20,5.5);
+
  // yard fence
  for(let x=-13;x<=13;x+=1.3){mesh(new THREE.BoxGeometry(.12,.85,.12),wood,x,.42,-10);mesh(new THREE.BoxGeometry(.12,.85,.12),wood,x,.42,10)}
  for(let z=-10;z<=10;z+=1.3){mesh(new THREE.BoxGeometry(.12,.85,.12),wood,-13,.42,z);mesh(new THREE.BoxGeometry(.12,.85,.12),wood,13,.42,z)}
