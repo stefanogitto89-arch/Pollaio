@@ -70,6 +70,23 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
 @media(max-width:999px){#hud{top:58px;left:5px;right:5px;max-height:58px;padding:4px;gap:4px;border-radius:9px;}#hud .stat{flex:0 0 82px;width:82px;min-width:82px;max-width:82px;padding:4px 5px;font-size:9px;}#hud .stat b{font-size:12px;margin-top:2px;}#productionAdvice{font-size:11px!important;max-height:85px;}}
 @media(max-width:600px){#hud{top:58px;left:5px;right:5px;max-height:52px;}#hud .stat{flex:0 0 74px;width:74px;min-width:74px;max-width:74px;}#hud .stat b{font-size:11px;}#productionTips{padding:7px!important;}#productionTips> b{font-size:11px!important;}#productionAdvice{max-height:70px;font-size:10px!important;padding:6px;}}
 </style>
+
+<style id="remove-duplicate-counters-and-quick-actions">
+/* Mostra una sola serie di contatori: quella dettagliata del gioco. */
+#farmTop .fstat{display:none!important}
+#farmRight .frow:has(#rMoney),#farmRight .frow:has(#rEggs),#farmRight .frow:has(#rFeedStock),#farmRight .frow:has(#rHensStock),#farmRight .frow:has(#rStaffAssigned){display:none!important}
+#farmTop{right:auto;}
+#farmQuickActions{position:fixed;z-index:10002;top:48px;right:12px;display:flex;gap:6px;}
+#farmQuickActions button{width:auto;margin:0;padding:8px 10px;border-radius:10px;font-size:12px;border:1px solid #e8c47b;box-shadow:0 3px 10px #0008;white-space:nowrap;}
+#quickBuyHens{background:linear-gradient(180deg,#f3d87c,#c99a35);color:#293321}
+#quickAutoAll{background:linear-gradient(180deg,#58b63a,#1a7024);color:#fff;border-color:#b4e77c}
+@media(max-width:999px){#farmQuickActions{top:29px;right:6px;gap:4px}#farmQuickActions button{font-size:10px;padding:5px 7px}}
+@media(max-width:600px){#farmQuickActions{top:29px;right:5px;flex-direction:column;align-items:flex-end}#farmQuickActions button{font-size:9px;padding:4px 6px;border-radius:7px}#farmTop{left:5px;top:5px}#farmBrand{max-width:145px}}
+</style>
+<div id="farmQuickActions"><button id="quickBuyHens" onclick="document.getElementById('buyhens').click()">🐔 Compra +50 galline (€500)</button><button id="quickAutoAll" onclick="window.toggleFullAutomation()">🤖 Automatizza tutto</button></div>
+<script id="fullAutomationQuickAction">
+window.toggleFullAutomation=function(){const ids=['staffEggs','staffCrops','staffSalumi','staffAnimals'];const auto=document.getElementById('automationOn'),feed=document.getElementById('autoBuyFeed');if(auto.checked){auto.checked=false;auto.dispatchEvent(new Event('change'));feed.checked=false;document.getElementById('quickAutoAll').textContent='🤖 Automatizza tutto';return;}const workers=document.getElementById('workers'),money=document.getElementById('money');const assigned=ids.reduce((sum,id)=>sum+Number(document.getElementById(id).value||0),0);const need=Math.max(0,4-assigned);const cash=Number((money.textContent||'').replace(/[^0-9,.-]/g,'').replace(/\./g,'').replace(',','.'))||0;if(need>0&&cash<need*500){document.getElementById('log').textContent='⚠️ Servono €'+(need*500).toLocaleString('it-IT')+' per assumere il personale necessario all’automazione completa.';return;}for(let i=0;i<need;i++)document.getElementById('hireWorker').click();ids.forEach(id=>{const sel=document.getElementById(id);sel.value='1';sel.dispatchEvent(new Event('change'));});feed.checked=true;document.getElementById('pctEggSale').value='50';document.getElementById('pctEggIncubation').value='50';['pctPig','pctHorse','pctAnimalProducts'].forEach(id=>document.getElementById(id).value='100');auto.checked=true;auto.dispatchEvent(new Event('change'));document.getElementById('quickAutoAll').textContent='⏹ Ferma automazione';document.getElementById('log').textContent='🤖 Automazione completa attivata: dipendenti assegnati a tutte le linee e mangime automatico.';};
+</script>
 </head>
 <body>
 
