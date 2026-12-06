@@ -158,7 +158,7 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
   for(const sx of [-.3,.3])mesh(new THREE.CylinderGeometry(.055,.06,.5,6),skin,sx,.98,0,g);
   visitors.push({g,x,z,phase:Math.random()*6.28});
  }
- makeVisitor(-17.2,3.4,0x356fce);makeVisitor(-17.2,1.9,0xd94a3f);makeVisitor(-17.2,.4,0xe9b83b);
+ makeVisitor(-20.1,3.4,0x356fce);makeVisitor(-20.1,1.9,0xd94a3f);makeVisitor(-20.1,.4,0xe9b83b);
 
 
  // Recinti dedicati ai pulcini e ai polli giovani: separati dal gruppo adulto.
@@ -220,12 +220,12 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
   customerVehicles.push({g,van,phase:Math.random()*18,color});return g;
  }
  makeCustomerVehicle(false,0xd94a3f);makeCustomerVehicle(false,0x356fce);makeCustomerVehicle(true,0xe9e9dc);makeCustomerVehicle(true,0xe3b83c);
- function placeCustomerVehicle(v,t){const cycle=(t+v.phase)%28;let x,z,heading;
-  if(cycle<13){x=-25+cycle*3.8;z=23;heading=-Math.PI/2;}
-  else if(cycle<17){const q=(cycle-13)/4;x=24*(1-q);z=23-11*q;heading=Math.PI;}
-  else if(cycle<20){x=0;z=12;heading=Math.PI;}
-  else{const q=(cycle-20)/8;x=0+(-25*q);z=12+11*q;heading=Math.PI/2;}
-  v.g.position.set(x,0,z);v.g.rotation.y=heading;
+ function placeCustomerVehicle(v,t){
+  // I veicoli percorrono soltanto la strada pubblica laterale (x=-23), senza svolte nel cortile.
+  const cycle=(t+v.phase)%34;
+  const z=-34+cycle*2;
+  v.g.position.set(-23,0,z);
+  v.g.rotation.y=0;
  }
  // Area retro azienda: recinti per ovini e bovini, dietro i capannoni.
  makePen(-5,27,12,9,wood); makePen(10,27,12,9,wood);
@@ -242,7 +242,7 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  document.getElementById('zoomOut').addEventListener('click',()=>{radius=Math.min(110,radius+6);cameraUpdate()});
  cameraUpdate();const clock=new THREE.Clock();
  function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();[...chickenList,...chickList,...youngList].forEach((h,i)=>{h.g.position.x=h.x+Math.sin(t*.45*h.walk+h.phase)*.85;h.g.position.z=h.z+Math.cos(t*.35*h.walk+h.phase)*.7;h.g.rotation.y=Math.sin(t*.25+h.phase)*.35;h.g.position.y=.18+Math.abs(Math.sin(t*5+h.phase))*.035});
- if(truckMoving){truckX+=.12;truck.position.x=truckX;if(truckX>24){truckMoving=false;truck.visible=false}} sheepList.forEach(a=>{a.g.position.x=a.x+Math.sin(t*.2+a.phase)*.22;a.g.position.z=a.z+Math.cos(t*.18+a.phase)*.18});cowList.forEach(a=>{a.g.position.x=a.x+Math.sin(t*.16+a.phase)*.15;a.g.position.z=a.z+Math.cos(t*.14+a.phase)*.12});horseList.forEach(a=>{a.g.position.x=a.x+Math.sin(t*.18+a.phase)*.2;a.g.position.z=a.z+Math.cos(t*.16+a.phase)*.15});pigList.forEach(p=>{p.g.position.x=p.x+Math.sin(t*.25+p.phase)*.35;p.g.position.z=p.z+Math.cos(t*.2+p.phase)*.25;p.g.rotation.y=Math.sin(t*.15+p.phase)*.2});visitors.forEach((v,i)=>{v.g.position.x=v.x+Math.sin(t*1.8+v.phase)*.035;v.g.position.z=v.z+Math.sin(t*1.6+v.phase)*.045;v.g.rotation.y=-Math.PI/2+Math.sin(t*.5+v.phase)*.04;v.g.children.forEach((part,j)=>{if(j>=3)part.rotation.x=Math.sin(t*3+v.phase+j)*.12})});customerVehicles.forEach(v=>placeCustomerVehicle(v,t));
+ if(truckMoving){truckX+=.12;truck.position.x=truckX;if(truckX>24){truckMoving=false;truck.visible=false}} sheepList.forEach(a=>{a.g.position.x=a.x+Math.sin(t*.2+a.phase)*.22;a.g.position.z=a.z+Math.cos(t*.18+a.phase)*.18});cowList.forEach(a=>{a.g.position.x=a.x+Math.sin(t*.16+a.phase)*.15;a.g.position.z=a.z+Math.cos(t*.14+a.phase)*.12});horseList.forEach(a=>{a.g.position.x=a.x+Math.sin(t*.18+a.phase)*.2;a.g.position.z=a.z+Math.cos(t*.16+a.phase)*.15});pigList.forEach(p=>{p.g.position.x=p.x+Math.sin(t*.25+p.phase)*.35;p.g.position.z=p.z+Math.cos(t*.2+p.phase)*.25;p.g.rotation.y=Math.sin(t*.15+p.phase)*.2});visitors.forEach((v,i)=>{v.g.position.x=v.x+Math.sin(t*1.8+v.phase)*.025;v.g.position.z=v.z+Math.sin(t*1.6+v.phase)*.025;v.g.rotation.y=Math.PI/2+Math.sin(t*.25+v.phase)*.025;v.g.children.forEach((part,j)=>{if(j>=3)part.rotation.x=Math.sin(t*3+v.phase+j)*.12})});customerVehicles.forEach(v=>placeCustomerVehicle(v,t));
  renderer.render(scene,camera)}animate();
  addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 })();
