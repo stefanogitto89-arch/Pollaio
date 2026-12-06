@@ -467,6 +467,19 @@ mesh(new THREE.BoxGeometry(8.7,.65,.75),signBoard,0,3.55,0,gateGroup);farmLabel(
      const halo=new THREE.Mesh(new THREE.SphereGeometry(.42,8,7),new THREE.MeshBasicMaterial({color:0xffd77a,transparent:true,opacity:.13,depthWrite:false}));halo.position.copy(globe.position);g.add(halo);
    });
  })();
+ // Piccolo frutteto di contorno con alberi bassi e recinzione rustica, fuori dall'area operativa.
+ (function addFarmOrchard(){
+   const woodFence=material(0x9a7046),leafA=material(0x4b8b39),leafB=material(0x6da84a),fruitRed=material(0xc94a37),fruitGold=material(0xe8b84d);
+   const treePositions=[[-33,-14],[-27,-14],[-33,-6],[-27,-6],[-33,2],[-27,2],[-33,10],[-27,10],[-33,18],[-27,18]];
+   treePositions.forEach(([x,z],i)=>{const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+     const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.13,.2,1.35,7),woodFence);trunk.position.y=.68;g.add(trunk);
+     const crown=new THREE.Mesh(new THREE.SphereGeometry(1.05,9,7),i%2?leafA:leafB);crown.position.y=1.75;crown.scale.set(1,.82,.95);crown.castShadow=true;g.add(crown);
+     for(let j=0;j<4;j++){const fruit=new THREE.Mesh(new THREE.SphereGeometry(.12,7,6),i%2?fruitRed:fruitGold);fruit.position.set(Math.sin(j*1.7)*.7,1.55+(j%2)*.35,Math.cos(j*1.7)*.7);g.add(fruit)}
+   });
+   [-35,-25].forEach(x=>{for(let z=-15;z<=19;z+=2.2){const post=new THREE.Mesh(new THREE.BoxGeometry(.12,.72,.12),woodFence);post.position.set(x,.36,z);scene.add(post)}
+     for(const y of [.28,.58]){const rail=new THREE.Mesh(new THREE.BoxGeometry(.1,.1,34),woodFence);rail.position.set(x,y,2);scene.add(rail)}
+   });
+ })();
  // Nuvole leggere e stormo di uccellini: movimento lento per dare vita al cielo.
  const cloudMat=new THREE.MeshStandardMaterial({color:0xf8fbff,roughness:1,transparent:true,opacity:.82});
  const cloudGroups=[];
