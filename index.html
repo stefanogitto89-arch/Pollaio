@@ -140,6 +140,24 @@ window.toggleFullAutomation=function(){const ids=['staffEggs','staffCrops','staf
  const grass=material(0x62a944),darkGrass=material(0x4c9137),wood=material(0x98633b),cream=material(0xf0dfbb),red=material(0xa94435),white=material(0xfaf3e3),yellow=material(0xe9b52e),green=material(0x2e7737),black=material(0x302a22);
  function mesh(geo,mat,x,y,z,parent=scene){const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
  const ground=mesh(new THREE.PlaneGeometry(100,100),grass,0,0,0);ground.rotation.x=-Math.PI/2;
+ // Scenografia di contorno: alberi, cespugli e aiuole per dare profondità al paesaggio.
+ (function addFarmLandscape(){
+   const trunkMat=material(0x765033),leafMat=material(0x2d7136),leafLight=material(0x4c963f),bushMat=material(0x397d36),stoneMat=material(0x9b9b82);
+   const trunkGeo=new THREE.CylinderGeometry(.22,.32,2.1,7),crownGeo=new THREE.SphereGeometry(1.35,9,7),bushGeo=new THREE.SphereGeometry(.55,7,5),stoneGeo=new THREE.DodecahedronGeometry(.42,0);
+   const positions=[[-43,-39],[-35,-43],[-27,-43],[-18,-43],[-8,-43],[4,-43],[15,-43],[26,-43],[36,-40],[43,-30],[43,-18],[43,-5],[43,8],[43,21],[36,39],[25,43],[13,43],[1,43],[-12,43],[-25,42],[-38,35],[-43,22],[-43,8],[-43,-8],[-43,-22]];
+   positions.forEach((p,i)=>{const x=p[0],z=p[1],g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+     const t=new THREE.Mesh(trunkGeo,trunkMat);t.position.y=1.05;t.castShadow=true;g.add(t);
+     const c1=new THREE.Mesh(crownGeo,i%3===0?leafLight:leafMat);c1.position.set(0,3.0,0);c1.scale.set(1,1.12,.92);c1.castShadow=true;g.add(c1);
+     const c2=new THREE.Mesh(crownGeo,leafMat);c2.position.set(.62,3.55,.18);c2.scale.set(.68,.72,.68);c2.castShadow=true;g.add(c2);
+   });
+   for(let i=0;i<38;i++){const x=-39+(i*17%78),z=-36+(i*29%72);if(Math.abs(x)<27&&Math.abs(z)<27)continue;
+     const b=mesh(bushGeo,bushMat,x,.42,z);b.scale.set(1.15,.72,.9);
+   }
+   for(let i=0;i<22;i++){const x=-28+(i*13%56),z=-30+(i*19%60);if(Math.abs(x)<23&&Math.abs(z)<22)continue;const rock=mesh(stoneGeo,stoneMat,x,.22,z);rock.scale.set(.7,.5,.8);}
+   // Filari decorativi nella zona orto, senza invadere i percorsi.
+   const flowerMats=[material(0xffd66b),material(0xf6e8df),material(0xd77eb4)];
+   for(let row=0;row<3;row++)for(let i=0;i<11;i++){const x=-22+i*1.35,z=-29+row*1.15;const stem=mesh(new THREE.CylinderGeometry(.035,.045,.42,5),green,x,.21,z);const bloom=mesh(new THREE.SphereGeometry(.16,6,5),flowerMats[(i+row)%3],x,.48,z);bloom.scale.set(1,.75,1);}
+ })();
  // Stradine agricole in terra battuta, con bordi morbidi per dare profondità al cortile.
  const pathMat=material(0xb99b72),pathEdge=material(0x8b7658);
  mesh(new THREE.BoxGeometry(5.2,.045,48),pathEdge,18,.035,0);mesh(new THREE.BoxGeometry(4.5,.055,48),pathMat,18,.06,0);
@@ -568,7 +586,7 @@ mesh(new THREE.BoxGeometry(8.7,.65,.75),signBoard,0,3.55,0,gateGroup);farmLabel(
 #quickControlsHandle{letter-spacing:.5px;background:linear-gradient(90deg,#263f40,#405c58)!important;border:1px solid #83b9a6!important}
 @media(prefers-reduced-motion:reduce){#farmSide button,#farmBottom button,#farmQuickActions button,#panel>button{transition:none!important}}
 </style>
-</body></html>
+
 
 /* Consigli di produzione: pannello dedicato sulla destra, sotto il riepilogo gestionale. */
 @media(min-width:1000px){#productionTips{position:fixed!important;right:10px!important;top:420px!important;left:auto!important;bottom:auto!important;width:210px!important;max-width:210px!important;max-height:calc(100vh - 500px)!important;min-height:90px;overflow-y:auto;z-index:25!important;margin:0!important;flex:none!important;box-shadow:0 4px 14px #0009!important}#productionTips #productionAdvice{max-height:120px!important}}
@@ -614,3 +632,73 @@ mesh(new THREE.BoxGeometry(8.7,.65,.75),signBoard,0,3.55,0,gateGroup);farmLabel(
 @media(max-width:999px){#panel{left:5px!important;right:5px!important;bottom:5px!important;max-height:48vh!important;padding:7px!important;gap:5px!important}#panel>button{flex:1 1 105px!important;max-width:none!important;font-size:11px!important;padding:7px 5px!important}}
 @media(max-width:600px){#panel{left:5px!important;right:5px!important;bottom:5px!important;width:auto!important;max-height:54vh!important;max-width:none!important}#panel h1{font-size:13px!important}#panel>p{font-size:10px!important}#panel>button{flex:1 1 42%!important;min-width:0!important;max-width:none!important;font-size:10px!important}#panel>div{flex:1 1 100%!important;max-height:35vh!important}#help{z-index:2!important}}
 </style>
+
+
+/* Consigli di produzione: pannello dedicato sulla destra, sotto il riepilogo gestionale. */
+@media(min-width:1000px){#productionTips{position:fixed!important;right:10px!important;top:420px!important;left:auto!important;bottom:auto!important;width:210px!important;max-width:210px!important;max-height:calc(100vh - 500px)!important;min-height:90px;overflow-y:auto;z-index:25!important;margin:0!important;flex:none!important;box-shadow:0 4px 14px #0009!important}#productionTips #productionAdvice{max-height:120px!important}}
+@media(min-width:1000px) and (max-height:700px){#productionTips{top:365px!important;max-height:calc(100vh - 430px)!important}}
+
+<style id="new-game-button-visibility">
+#quickNewGame{background:linear-gradient(180deg,#ff9d45,#e45b22)!important;color:#fff!important;border:2px solid #ffe0a6!important;font-weight:900!important;box-shadow:0 0 0 2px #7b2c0c,0 4px 14px #000b!important;order:-1!important;position:relative;z-index:10005!important;padding:10px 13px!important;font-size:13px!important;}
+@media(max-width:999px){#quickNewGame{font-size:12px!important;padding:8px 10px!important;}}
+@media(max-width:600px){#farmQuickActions{top:28px!important;right:5px!important;z-index:10005!important}#quickNewGame{font-size:11px!important;padding:7px 9px!important;}}
+</style>
+
+<style id="hide-production-tips-panel">#productionTips{display:none!important;visibility:hidden!important}</style>
+
+<style id="movable-quick-controls">
+#farmQuickActions{touch-action:auto!important;display:flex!important;flex-wrap:wrap!important;max-width:min(94vw,620px)!important;align-items:center!important;justify-content:flex-end!important;background:rgba(8,18,19,.78)!important;border:1px solid #d6bd73!important;border-radius:12px!important;padding:7px!important;backdrop-filter:blur(5px)!important}
+#farmQuickActions #quickControlsHandle{flex:0 0 100%!important;width:100%!important;cursor:grab!important;touch-action:none!important;text-align:center!important;color:#fff!important;background:#34484a!important;border-radius:7px!important;padding:5px!important;font-weight:800!important;font-size:11px!important;user-select:none!important}
+#farmQuickActions #quickControlsHandle:active{cursor:grabbing!important}
+@media(max-width:600px){#farmQuickActions{max-width:95vw!important;flex-direction:row!important;align-items:center!important;}}
+</style>
+<script id="draggable-quick-controls">
+(function(){
+ const box=document.getElementById('farmQuickActions');if(!box)return;
+ const handle=document.createElement('div');handle.id='quickControlsHandle';handle.textContent='↔↕ TRASCINA QUI PER SPOSTARE I TASTI';box.insertBefore(handle,box.firstChild);
+ try{const p=JSON.parse(localStorage.getItem('farmQuickControlsPosition')||'null');if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y)){box.style.left=p.x+'px';box.style.top=p.y+'px';box.style.right='auto';}}catch(e){}
+ let dragging=false,sx=0,sy=0,bx=0,by=0;
+ handle.addEventListener('pointerdown',function(e){dragging=true;sx=e.clientX;sy=e.clientY;const r=box.getBoundingClientRect();bx=r.left;by=r.top;handle.setPointerCapture(e.pointerId);e.preventDefault();});
+ handle.addEventListener('pointermove',function(e){if(!dragging)return;const x=Math.max(0,Math.min(window.innerWidth-box.offsetWidth,bx+e.clientX-sx));const y=Math.max(0,Math.min(window.innerHeight-box.offsetHeight,by+e.clientY-sy));box.style.left=x+'px';box.style.top=y+'px';box.style.right='auto';});
+ function end(){if(!dragging)return;dragging=false;try{const r=box.getBoundingClientRect();localStorage.setItem('farmQuickControlsPosition',JSON.stringify({x:r.left,y:r.top}));}catch(e){}}
+ handle.addEventListener('pointerup',end);handle.addEventListener('pointercancel',end);
+})();
+</script>
+
+<style id="purchase-menu-visible-fix">
+/* Menu acquisti: contenuto sempre raggiungibile con scroll e non coperto dai pannelli laterali. */
+#panel{z-index:10020!important;position:fixed!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-content:flex-start!important;align-items:flex-start!important;gap:7px!important;left:8px!important;right:8px!important;bottom:8px!important;top:auto!important;width:auto!important;max-height:43vh!important;overflow-y:auto!important;overflow-x:hidden!important;padding:10px!important;background:rgba(5,20,22,.96)!important;border:2px solid #d5b95e!important;border-radius:13px!important;scrollbar-width:thin!important;overscroll-behavior:contain!important}
+#panel h1,#panel>p{flex:0 0 100%!important;width:100%!important}
+#panel>button{flex:1 1 125px!important;width:auto!important;max-width:230px!important;min-height:38px!important;margin:0!important;white-space:normal!important}
+#panel>div{flex:1 1 220px!important;max-width:100%!important;max-height:35vh!important;overflow-y:auto!important;min-width:0!important}
+#panel>div[style*="background:#3d5a35"]{flex:1 1 240px!important;max-width:100%!important;max-height:34vh!important;overflow-y:auto!important}
+#panel>div[style*="background:#3d5a35"] button{width:100%!important}
+#panel #log{flex:0 0 100%!important;width:100%!important;max-height:42px!important}
+@media(min-width:1000px){#panel{left:165px!important;right:230px!important;max-height:38vh!important;bottom:8px!important}}
+@media(max-width:999px){#panel{left:5px!important;right:5px!important;bottom:5px!important;max-height:48vh!important;padding:7px!important;gap:5px!important}#panel>button{flex:1 1 105px!important;max-width:none!important;font-size:11px!important;padding:7px 5px!important}}
+@media(max-width:600px){#panel{left:5px!important;right:5px!important;bottom:5px!important;width:auto!important;max-height:54vh!important;max-width:none!important}#panel h1{font-size:13px!important}#panel>p{font-size:10px!important}#panel>button{flex:1 1 42%!important;min-width:0!important;max-width:none!important;font-size:10px!important}#panel>div{flex:1 1 100%!important;max-height:35vh!important}#help{z-index:2!important}}
+</style>
+<style id="complete-farm-ui-refresh">
+/* Cohesive visual refresh: farm-management console, responsive controls and clearer contrast */
+:root{color-scheme:dark}
+body{background:#10231b!important;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+#farmBrand{letter-spacing:.35px;background:linear-gradient(135deg,#3b2818,#98602a 60%,#c18b3e)!important;border-color:#f1d59a!important}
+#farmTop .fstat,#farmRight .fbox,#hud,#panel,#farmSide,#farmBottom,#farmQuickActions{border-color:#5eaa91!important}
+#farmSide button{background:linear-gradient(135deg,#214f3b,#10332b)!important;border-color:#4c9977!important}
+#farmBottom button{background:linear-gradient(180deg,#245a50,#102b2b)!important;border-color:#69b5a0!important}
+#farmBottom button.primary{background:linear-gradient(180deg,#70c94b,#267c2e)!important;border-color:#c3ef8a!important}
+#farmRight h3{color:#f5d77b!important;text-shadow:0 1px 3px #0008}
+#farmRight .frow{border-color:#34685a!important}
+#hud .stat{background:linear-gradient(145deg,#244b42,#0b2425)!important;border-color:#5a9e87!important}
+#hud .stat b{color:#ffe28c!important}
+#panel{background:linear-gradient(145deg,#092321f5,#061719f5)!important;border-color:#d0b66a!important}
+#panel h1{color:#ffe28c!important;letter-spacing:.25px}
+#panel>button{background:linear-gradient(180deg,#f6df95,#c89a42)!important;color:#26321f!important;border-color:#fff4!important}
+#farmQuickActions{box-shadow:0 7px 22px #0009,inset 0 1px 0 #ffffff15!important}
+#quickAutoAll{background:linear-gradient(180deg,#70cb51,#287b2e)!important}
+#quickSaveGame,#quickLoadGame{background:linear-gradient(180deg,#4caaa0,#1d615c)!important;color:white!important}
+#help{background:linear-gradient(135deg,#092421eF,#15352eeF)!important;border:1px solid #5b9c84!important;box-shadow:0 4px 12px #0007}
+#zoomControls button{background:linear-gradient(180deg,#244b42,#0b2425)!important;border-color:#5eaa91!important;box-shadow:0 3px 9px #0007}
+#game canvas{filter:saturate(1.13) contrast(1.04)}
+@media(max-width:600px){#farmBrand{font-size:12px!important}#farmQuickActions{max-width:96vw!important}#quickControlsHandle{font-size:9px!important}}
+</style></body></html>
