@@ -539,3 +539,9 @@ mesh(new THREE.BoxGeometry(8.7,.65,.75),signBoard,0,3.55,0,gateGroup);farmLabel(
 /* Consigli di produzione: pannello dedicato sulla destra, sotto il riepilogo gestionale. */
 @media(min-width:1000px){#productionTips{position:fixed!important;right:10px!important;top:420px!important;left:auto!important;bottom:auto!important;width:210px!important;max-width:210px!important;max-height:calc(100vh - 500px)!important;min-height:90px;overflow-y:auto;z-index:25!important;margin:0!important;flex:none!important;box-shadow:0 4px 14px #0009!important}#productionTips #productionAdvice{max-height:120px!important}}
 @media(min-width:1000px) and (max-height:700px){#productionTips{top:365px!important;max-height:calc(100vh - 430px)!important}}
+
+<style id="new-game-button-visibility">
+#quickNewGame{background:linear-gradient(180deg,#ff9d45,#e45b22)!important;color:#fff!important;border:2px solid #ffe0a6!important;font-weight:900!important;box-shadow:0 0 0 2px #7b2c0c,0 4px 14px #000b!important;order:-1!important;position:relative;z-index:10005!important;padding:10px 13px!important;font-size:13px!important;}
+@media(max-width:999px){#quickNewGame{font-size:12px!important;padding:8px 10px!important;}}
+@media(max-width:600px){#farmQuickActions{top:28px!important;right:5px!important;z-index:10005!important}#quickNewGame{font-size:11px!important;padding:7px 9px!important;}}
+</style>
