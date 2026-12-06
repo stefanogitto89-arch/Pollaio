@@ -193,6 +193,13 @@ function farmLabel(text,x,y,z,width=4.8){
  ctx.fillStyle='#28351f';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 42px Arial';ctx.fillText(text,256,80);
  const tex=new THREE.CanvasTexture(canvas);const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));sprite.scale.set(width,width*.34,1);sprite.position.set(x,y,z);scene.add(sprite);return sprite;
 }
+/* Cartelli di orientamento: identificano le aree principali della fattoria. */
+farmLabel('AREA AVICOLA',0,2.35,-14,4.4);
+farmLabel('ORTO E COLTIVAZIONI',0,2.35,-29,5.2);
+farmLabel('AREA SUINI',17,2.6,-7,4.1);
+farmLabel('OVINI E BOVINI',2,2.6,29,5.0);
+farmLabel('AREA EQUINI',19,2.6,18,4.1);
+farmLabel('NEGOZIO E VENDITA',-18.5,2.6,4,5.0);
 function productionSilo(x,z,height=5){
  const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
  mesh(new THREE.CylinderGeometry(.9,.95,height,16),steel,0,height/2,0,g);
