@@ -54,7 +54,23 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
 #farmSide,#farmRight,#farmBottom{display:none}
 @media(min-width:1000px){#farmSide,#farmRight,#farmBottom{display:flex}#farmSide{flex-direction:column}#farmRight{display:grid}#farmBottom{bottom:8px}#panel{left:165px;right:230px;bottom:72px;top:auto;width:auto;max-height:24vh;display:flex;flex-direction:row;flex-wrap:wrap;overflow:auto;align-items:flex-start;background:#061b1ceF;border-color:#4b9b8c}#panel h1,#panel>p{flex:0 0 100%}#panel>button{flex:1 1 105px;max-width:170px}#panel>div{flex:1 1 230px;max-width:350px}#help{bottom:calc(24vh + 78px);left:165px}}
 @media(max-width:999px){#farmTop{right:52px;left:5px;top:5px;gap:3px}#farmBrand{font-size:13px;padding:4px 7px}#farmTop .fstat{min-width:55px;padding:3px 5px;font-size:9px}#farmTop .fstat b{font-size:11px}}
-</style></head>
+</style>
+<style id="counter-and-advice-polish">
+/* Contatori storici: fascia ordinata, leggibile e separata dal titolo principale. */
+#hud{top:92px;left:165px;right:230px;display:flex;flex-wrap:nowrap;gap:6px;padding:7px;background:linear-gradient(90deg,#061719e8,#0a2525d9);border:1px solid #438b85;border-radius:13px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#4b9b8c #102526;pointer-events:auto;max-height:76px;}
+#hud .stat{flex:0 0 112px;width:112px;min-width:112px;max-width:112px;padding:6px 8px;background:linear-gradient(180deg,#193c3b,#081b20);border:1px solid #39776f;border-radius:9px;color:#dcebe1;font-size:10px;line-height:1.2;text-align:center;box-shadow:0 2px 6px #0005;}
+#hud .stat b{display:block;color:#ffdf76;font-size:15px;line-height:1.25;margin-top:3px;letter-spacing:.1px;overflow:hidden;text-overflow:ellipsis;}
+/* Consigli: contenitore a scheda, testo più arioso e con scorrimento controllato. */
+#productionTips{background:linear-gradient(145deg,#173e2b,#0a241b)!important;border:1px solid #8bc77a!important;border-radius:13px!important;box-shadow:0 3px 12px #0006;padding:10px 12px!important;}
+#productionTips> b{display:block;font-size:13px!important;letter-spacing:.35px;padding-bottom:6px;border-bottom:1px solid #7eaa6c;margin-bottom:6px;}
+#productionAdvice{font-size:12px!important;line-height:1.5!important;color:#f1f8e9;background:#071b15a8;border-radius:8px;padding:8px 9px;margin:5px 0 0!important;max-height:110px;overflow-y:auto;scrollbar-width:thin;}
+#farmBottom{overflow-x:auto;overflow-y:hidden;justify-content:flex-start;padding:5px 7px;background:linear-gradient(90deg,#061719e8,#0a2525d9);border:1px solid #438b85;border-radius:13px;scrollbar-width:thin;scrollbar-color:#4b9b8c #102526;}
+#farmBottom button{flex:0 0 112px;max-width:none;min-height:38px;white-space:normal;line-height:1.15;border-radius:9px;}
+@media(min-width:1000px){#hud{top:88px;left:165px;right:230px;}#farmBottom{left:165px;right:230px;bottom:8px;}}
+@media(max-width:999px){#hud{top:58px;left:5px;right:5px;max-height:58px;padding:4px;gap:4px;border-radius:9px;}#hud .stat{flex:0 0 82px;width:82px;min-width:82px;max-width:82px;padding:4px 5px;font-size:9px;}#hud .stat b{font-size:12px;margin-top:2px;}#productionAdvice{font-size:11px!important;max-height:85px;}}
+@media(max-width:600px){#hud{top:58px;left:5px;right:5px;max-height:52px;}#hud .stat{flex:0 0 74px;width:74px;min-width:74px;max-width:74px;}#hud .stat b{font-size:11px;}#productionTips{padding:7px!important;}#productionTips> b{font-size:11px!important;}#productionAdvice{max-height:70px;font-size:10px!important;padding:6px;}}
+</style>
+</head>
 <body>
 
 <div id="farmTop"><div id="farmBrand">🐓 Fattoria 360° <small style="display:block;font-size:10px;font-weight:600">Gestionale Agricolo 3D</small></div>
