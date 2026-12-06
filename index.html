@@ -1011,3 +1011,14 @@ body.farm-controls-collapsed #farmQuickActions{display:none!important;}
  const note=document.createElement('div');note.textContent='💶 Raggiungi un recinto e premi Interagisci per acquistare animali.';note.style.cssText='font-size:8px;color:#ffe08a;line-height:1.2;margin:3px 0';panel.insertBefore(note,document.getElementById('avatarInteract'));
 })();
 </script>
+
+<style id="mobile-avatar-foldaway">
+/* Su telefono il personaggio e il pad non coprono più la fattoria: si aprono solo quando servono. */
+@media(max-width:600px){
+ #avatarPanel{display:none!important;right:5px!important;bottom:48px!important;width:124px!important;max-height:42dvh!important;overflow:auto!important;}
+ body.avatar-controls-open #avatarPanel{display:block!important;}
+ #avatarMobileToggle{display:block!important;position:fixed;right:5px;bottom:5px;z-index:10031;width:auto;margin:0;padding:7px 10px;border-radius:9px;background:linear-gradient(180deg,#315c50,#12302c);color:#fff;border:1px solid #6ab29a;font-size:10px;box-shadow:0 3px 9px #0008;touch-action:manipulation;}
+}
+@media(min-width:601px){#avatarMobileToggle{display:none!important;}}
+</style>
+<button id="avatarMobileToggle" type="button" aria-expanded="false" onclick="document.body.classList.toggle('avatar-controls-open');this.setAttribute('aria-expanded',String(document.body.classList.contains('avatar-controls-open')));this.textContent=document.body.classList.contains('avatar-controls-open')?'✕ Chiudi personaggio':'🧑‍🌾 Personaggio'">🧑‍🌾 Personaggio</button>
