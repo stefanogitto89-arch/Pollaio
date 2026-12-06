@@ -12,7 +12,7 @@ h1{font-size:18px;margin:0 0 8px}p{color:#d2dbc9;font-size:13px;margin:4px 0 12p
 button{border:0;border-radius:9px;padding:10px 12px;margin:4px 0;width:100%;font-weight:700;background:#e6c46b;color:#293321;cursor:pointer}
 button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;overflow:auto;margin-top:8px}
 #help{position:fixed;bottom:12px;left:12px;z-index:3;background:#17231bdc;border-radius:10px;padding:8px 12px;font-size:12px;color:#dce4d5}
-@media(max-width:600px){#panel{top:auto;bottom:8px;right:8px;width:138px;max-height:38vh;overflow-y:auto;padding:6px;gap:0}#panel h1{font-size:14px;margin-bottom:5px}#panel p{font-size:10px;line-height:1.25;margin:3px 0 6px}#panel button{font-size:10px;line-height:1.15;padding:6px 5px;margin:2px 0;border-radius:6px}#log{font-size:10px;max-height:50px;margin-top:5px}#hud{right:172px;gap:4px;top:7px}.stat{min-width:65px;padding:4px 6px;font-size:10px;border-radius:7px}.stat b{font-size:12px}#help{max-width:calc(100vw - 180px);font-size:9px;padding:5px 7px;bottom:7px;left:7px}#zoomControls{right:8px;top:48%;width:34px}#zoomControls button{width:34px;height:34px;font-size:22px;border-radius:7px}}
+@media(max-width:800px){#panel{top:auto;bottom:8px;right:8px;width:138px;max-height:38vh;overflow-y:auto;padding:6px;gap:0}#panel h1{font-size:14px;margin-bottom:5px}#panel p{font-size:10px;line-height:1.25;margin:3px 0 6px}#panel button{font-size:10px;line-height:1.15;padding:6px 5px;margin:2px 0;border-radius:6px}#log{font-size:10px;max-height:50px;margin-top:5px}#hud{right:172px;gap:4px;top:7px}.stat{min-width:65px;padding:4px 6px;font-size:10px;border-radius:7px}.stat b{font-size:12px}#help{max-width:calc(100vw - 180px);font-size:9px;padding:5px 7px;bottom:7px;left:7px}#zoomControls{right:8px;top:48%;width:34px}#zoomControls button{width:34px;height:34px;font-size:22px;border-radius:7px}}
 #zoomControls{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:10001;width:44px;display:flex;flex-direction:column;gap:7px;pointer-events:auto}#zoomControls button{width:44px;height:44px;margin:0;padding:0;font-size:26px;line-height:1;border:1px solid #71816b;border-radius:10px;background:#17231be8;color:#ffe08a;touch-action:manipulation}#game{z-index:0}
 #panel{z-index:9999;pointer-events:auto;position:fixed;top:auto;bottom:12px;right:12px;width:min(220px,calc(100vw - 24px));max-height:42vh;overflow-y:auto;overflow-x:hidden;box-sizing:border-box;padding:9px;scrollbar-width:thin;overscroll-behavior:contain}#panel h1{font-size:15px;margin-bottom:5px}#panel p{font-size:11px;line-height:1.2;margin:3px 0 7px}#panel button{font-size:11px;line-height:1.15;padding:6px 7px;margin:2px 0;border-radius:7px;position:relative;z-index:10000;pointer-events:auto;touch-action:manipulation}#log{font-size:10px;max-height:55px;margin-top:5px}
 #hud{z-index:5;pointer-events:none}
@@ -28,13 +28,13 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  #panel #log{flex:0 0 100%;max-height:34px;margin:0;}
  #help{bottom:calc(34vh + 18px);}
 }
-@media(max-width:600px){#farmRight{top:72px;right:5px;width:135px;max-height:34vh;overflow-y:auto;gap:4px}#farmRight .fbox{padding:5px 6px;font-size:9px;border-radius:8px}#farmRight h3{font-size:10px;margin-bottom:3px}#farmRight .frow{padding:2px 0;gap:4px}#farmRight .frow b{font-size:9px;text-align:right}}</style>
+@media(max-width:800px){#farmRight{top:72px;right:5px;width:135px;max-height:34vh;overflow-y:auto;gap:4px}#farmRight .fbox{padding:5px 6px;font-size:9px;border-radius:8px}#farmRight h3{font-size:10px;margin-bottom:3px}#farmRight .frow{padding:2px 0;gap:4px}#farmRight .frow b{font-size:9px;text-align:right}}</style>
 
 <style>
 /* HUD numerico stabile: evita che i riquadri oscillino quando cambiano le cifre. */
 #hud .stat{flex:0 0 132px;width:132px;min-width:132px;max-width:132px;overflow:hidden;white-space:nowrap;}
 #hud .stat b{width:100%;min-height:1.35em;overflow:hidden;text-overflow:clip;white-space:nowrap;font-variant-numeric:tabular-nums;}
-@media(max-width:600px){#hud .stat{flex:0 0 65px;width:65px;min-width:65px;max-width:65px;padding:4px 5px;}#hud .stat b{font-size:12px;font-variant-numeric:tabular-nums;}}
+@media(max-width:800px){#hud .stat{flex:0 0 65px;width:65px;min-width:65px;max-width:65px;padding:4px 5px;}#hud .stat b{font-size:12px;font-variant-numeric:tabular-nums;}}
 </style>
 
 <style id="dashboard360">
@@ -68,7 +68,7 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
 #farmBottom button{flex:0 0 112px;max-width:none;min-height:38px;white-space:normal;line-height:1.15;border-radius:9px;}
 @media(min-width:1000px){#hud{top:88px;left:165px;right:230px;}#farmBottom{left:165px;right:230px;bottom:8px;}}
 @media(max-width:999px){#hud{top:58px;left:5px;right:5px;max-height:58px;padding:4px;gap:4px;border-radius:9px;}#hud .stat{flex:0 0 82px;width:82px;min-width:82px;max-width:82px;padding:4px 5px;font-size:9px;}#hud .stat b{font-size:12px;margin-top:2px;}#productionAdvice{font-size:11px!important;max-height:85px;}}
-@media(max-width:600px){#hud{top:58px;left:5px;right:5px;max-height:52px;}#hud .stat{flex:0 0 74px;width:74px;min-width:74px;max-width:74px;}#hud .stat b{font-size:11px;}#productionTips{padding:7px!important;}#productionTips> b{font-size:11px!important;}#productionAdvice{max-height:70px;font-size:10px!important;padding:6px;}}
+@media(max-width:800px){#hud{top:58px;left:5px;right:5px;max-height:52px;}#hud .stat{flex:0 0 74px;width:74px;min-width:74px;max-width:74px;}#hud .stat b{font-size:11px;}#productionTips{padding:7px!important;}#productionTips> b{font-size:11px!important;}#productionAdvice{max-height:70px;font-size:10px!important;padding:6px;}}
 </style>
 
 <style id="remove-duplicate-counters-and-quick-actions">
@@ -81,7 +81,7 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
 #quickBuyHens{background:linear-gradient(180deg,#f3d87c,#c99a35);color:#293321}
 #quickAutoAll{background:linear-gradient(180deg,#58b63a,#1a7024);color:#fff;border-color:#b4e77c}
 @media(max-width:999px){#farmQuickActions{top:29px;right:6px;gap:4px}#farmQuickActions button{font-size:10px;padding:5px 7px}}
-@media(max-width:600px){#farmQuickActions{top:29px;right:5px;flex-direction:column;align-items:flex-end}#farmQuickActions button{font-size:9px;padding:4px 6px;border-radius:7px}#farmTop{left:5px;top:5px}#farmBrand{max-width:145px}}
+@media(max-width:800px){#farmQuickActions{top:29px;right:5px;flex-direction:column;align-items:flex-end}#farmQuickActions button{font-size:9px;padding:4px 6px;border-radius:7px}#farmTop{left:5px;top:5px}#farmBrand{max-width:145px}}
 </style>
 <div id="farmQuickActions"><button id="quickBuyHens" onclick="document.getElementById('buyhens').click()">🐔 Compra +50 galline (€500)</button><button id="quickAutoAll" onclick="window.toggleFullAutomation()">🤖 Automatizza tutto</button><button id="quickNewGame" onclick="window.newFarmGame()">🆕 Nuova partita</button><button id="quickSaveGame" onclick="window.saveFarmGame();document.getElementById('log').textContent='💾 Partita salvata sul dispositivo.'">💾 Salva</button><button id="quickLoadGame" onclick="window.loadFarmGame()">↩️ Carica</button></div>
 <script id="fullAutomationQuickAction">
@@ -96,9 +96,9 @@ window.toggleFullAutomation=function(){const ids=['staffEggs','staffCrops','staf
 <div id="farmRight"><div class="fbox"><h3>📊 Bilancio Aziendale</h3><div class="frow"><span>Cassa attuale</span><b id="rMoney">€ 2.500</b></div><div class="frow"><span>Costi dipendenti/g</span><b id="rWage">€ 0</b></div><div class="frow"><span>Uova in magazzino</span><b id="rEggs">0</b></div><div class="frow"><span>Mangime</span><b id="rFeedStock">0 kg</b></div><div class="frow"><span>Salumi</span><b id="rSalumiStock">0</b></div><div class="frow"><span>Raccolto serre</span><b id="rCropStock">0</b></div><div class="frow"><span>Galline</span><b id="rHensStock">0</b></div><div class="frow"><span>Bestiame (maiali/pecore/mucche/cavalli)</span><b id="rLivestock">0</b></div><div class="frow"><span>Dipendenti assegnati</span><b id="rStaffAssigned">0</b></div></div><div class="fbox"><h3>🛡️ Prevenzione Bancarotta</h3><div id="rFinance">Monitoraggio liquidità e mangime attivo.</div></div><div class="fbox"><h3>💡 Consigli Gestionali</h3><div id="rTips">Consigli dinamici disponibili.</div></div></div>
 <div id="farmBottom"><button class="primary" onclick="document.getElementById('pause').click()">▶ Avvia / Pausa</button><button onclick="focusFarmZone('overview')">🗺️ Vista dall’alto</button><button onclick="focusFarmZone('hens')">🐔 Pollaio</button><button onclick="focusFarmZone('pigs')">🐖 Maiali</button><button onclick="focusFarmZone('sheep')">🐑 Pecore</button><button onclick="focusFarmZone('cows')">🐄 Mucche</button><button onclick="focusFarmZone('horses')">🐎 Cavalli</button><button onclick="focusFarmZone('greenhouse')">🌱 Serre</button><button onclick="focusFarmZone('production')">🏭 Produzione</button><button onclick="focusFarmZone('shops')">🛍️ Negozi</button></div>
 <script id="farmDashboardSync">setInterval(()=>{const copy=(from,to)=>{const a=document.getElementById(from),b=document.getElementById(to);if(a&&b)b.textContent=a.textContent};copy('level','dLevel');copy('money','dMoney');copy('feed','dFeed');copy('workers','dWorkers');copy('day','dDay');copy('gameClock','dClock');copy('money','rMoney');copy('eggs','rEggs');copy('feed','rFeedStock');copy('salumi','rSalumiStock');copy('agri','rCropStock');copy('hens','rHensStock');const sumIds=['pigs','sheep','cows','horses'];let livestock=0;sumIds.forEach(id=>{const el=document.getElementById(id);if(el)livestock+=Number(el.textContent||0)});document.getElementById('rLivestock').textContent=livestock;const assigned=['staffEggs','staffCrops','staffSalumi','staffAnimals'].reduce((s,id)=>{const el=document.getElementById(id);return s+(el?Number(el.value||0):0)},0);document.getElementById('rStaffAssigned').textContent=assigned;const w=document.getElementById('workers');if(w)document.getElementById('rWage').textContent='€ '+(Number(w.textContent||0)*50)+'/giorno';const f=document.getElementById('financeAdvice'),t=document.getElementById('productionAdvice');if(f)document.getElementById('rFinance').textContent=f.textContent;if(t)document.getElementById('rTips').textContent=t.textContent;},700);</script><div id="game"></div>
-<style id="farmCameraDockStyle">#farmCameraDock{position:fixed;z-index:10001;left:12px;bottom:12px;width:185px;padding:8px;background:linear-gradient(145deg,#082326ed,#061518ed);border:1px solid #4a9b8e;border-radius:12px;box-shadow:0 4px 14px #0008;color:#f1f6e8;font-size:11px}#farmCameraTitle{font-weight:800;color:#ffdf76;margin-bottom:5px}#farmCameraDock .farmCamRow{display:flex;gap:4px}#farmCameraDock button{width:50%;margin:2px 0;padding:5px;background:#174347;color:white;border:1px solid #4a8f84;font-size:10px}#farmCameraDock small{display:block;color:#b8d5c7;margin-top:3px}@media(max-width:600px){#farmCameraDock{left:6px;bottom:6px;width:115px;padding:5px;font-size:9px}#farmCameraDock button{font-size:9px;padding:4px}#farmCameraDock small{font-size:8px}#help{bottom:125px}}</style><div id="farmCameraDock"><div id="farmCameraTitle">🗺️ Vista panoramica</div><div class="farmCamRow"><button onclick="setFarmCameraAngle(-.35)">↶ Ruota</button><button onclick="setFarmCameraAngle(.35)">Ruota ↷</button></div><div class="farmCamRow"><button onclick="focusFarmZone('overview')">Vista totale</button><button onclick="focusFarmZone('hens')">Pollaio</button></div><small>Rotazione: frecce ← → · Reparti: tasti 1–8</small></div><div id="zoomControls" aria-label="Regola visualizzazione"><button id="zoomIn" title="Avvicina">+</button><button id="zoomOut" title="Allontana">−</button></div>
+<style id="farmCameraDockStyle">#farmCameraDock{position:fixed;z-index:10001;left:12px;bottom:12px;width:185px;padding:8px;background:linear-gradient(145deg,#082326ed,#061518ed);border:1px solid #4a9b8e;border-radius:12px;box-shadow:0 4px 14px #0008;color:#f1f6e8;font-size:11px}#farmCameraTitle{font-weight:800;color:#ffdf76;margin-bottom:5px}#farmCameraDock .farmCamRow{display:flex;gap:4px}#farmCameraDock button{width:50%;margin:2px 0;padding:5px;background:#174347;color:white;border:1px solid #4a8f84;font-size:10px}#farmCameraDock small{display:block;color:#b8d5c7;margin-top:3px}@media(max-width:800px){#farmCameraDock{left:6px;bottom:6px;width:115px;padding:5px;font-size:9px}#farmCameraDock button{font-size:9px;padding:4px}#farmCameraDock small{font-size:8px}#help{bottom:125px}}</style><div id="farmCameraDock"><div id="farmCameraTitle">🗺️ Vista panoramica</div><div class="farmCamRow"><button onclick="setFarmCameraAngle(-.35)">↶ Ruota</button><button onclick="setFarmCameraAngle(.35)">Ruota ↷</button></div><div class="farmCamRow"><button onclick="focusFarmZone('overview')">Vista totale</button><button onclick="focusFarmZone('hens')">Pollaio</button></div><small>Rotazione: frecce ← → · Reparti: tasti 1–8</small></div><div id="zoomControls" aria-label="Regola visualizzazione"><button id="zoomIn" title="Avvicina">+</button><button id="zoomOut" title="Allontana">−</button></div>
 <div id="farmViewSelector" style="position:fixed;left:12px;top:104px;z-index:10001;background:#17231be8;border:1px solid #71816b;border-radius:10px;padding:5px 8px;max-width:180px"><label for="farmView" style="display:block;color:#ffe08a;font-size:11px;font-weight:700;margin-bottom:3px">📷 Vista fattoria</label><select id="farmView" onchange="window.focusFarmZone(this.value)" style="width:100%;padding:7px;border-radius:7px;background:#243b29;color:#fff;border:1px solid #71816b;font-weight:700;font-size:12px"><option value="overview">Panoramica completa</option><option value="hens">Pollaio</option><option value="pigs">Maiali</option><option value="sheep">Pecore</option><option value="cows">Mucche</option><option value="horses">Cavalli</option><option value="greenhouse">Serre e coltivazioni</option><option value="production">Produzioni</option><option value="shops">Negozi</option></select></div>
-<style>@media(max-width:600px){#farmViewSelector{left:7px!important;top:112px!important;max-width:125px!important;padding:4px 5px!important}#farmViewSelector label{font-size:9px!important}#farmView{font-size:10px!important;padding:5px!important}}</style>
+<style>@media(max-width:800px){#farmViewSelector{left:7px!important;top:112px!important;max-width:125px!important;padding:4px 5px!important}#farmViewSelector label{font-size:9px!important}#farmView{font-size:10px!important;padding:5px!important}}</style>
 <div id="hud">
  <div class="stat">💶 Cassa<b id="money">€ 2.500</b></div>
  <div class="stat">🐔 Galline<b id="hens">100</b></div>
@@ -699,7 +699,7 @@ mesh(new THREE.BoxGeometry(8.7,.65,.75),signBoard,0,3.55,0,gateGroup);farmLabel(
 <style id="new-game-button-visibility">
 #quickNewGame{background:linear-gradient(180deg,#ff9d45,#e45b22)!important;color:#fff!important;border:2px solid #ffe0a6!important;font-weight:900!important;box-shadow:0 0 0 2px #7b2c0c,0 4px 14px #000b!important;order:-1!important;position:relative;z-index:10005!important;padding:10px 13px!important;font-size:13px!important;}
 @media(max-width:999px){#quickNewGame{font-size:12px!important;padding:8px 10px!important;}}
-@media(max-width:600px){#farmQuickActions{top:28px!important;right:5px!important;z-index:10005!important}#quickNewGame{font-size:11px!important;padding:7px 9px!important;}}
+@media(max-width:800px){#farmQuickActions{top:28px!important;right:5px!important;z-index:10005!important}#quickNewGame{font-size:11px!important;padding:7px 9px!important;}}
 </style>
 
 <style id="hide-production-tips-panel">#productionTips{display:none!important;visibility:hidden!important}</style>
@@ -708,7 +708,7 @@ mesh(new THREE.BoxGeometry(8.7,.65,.75),signBoard,0,3.55,0,gateGroup);farmLabel(
 #farmQuickActions{touch-action:auto!important;display:flex!important;flex-wrap:wrap!important;max-width:min(94vw,620px)!important;align-items:center!important;justify-content:flex-end!important;background:rgba(8,18,19,.78)!important;border:1px solid #d6bd73!important;border-radius:12px!important;padding:7px!important;backdrop-filter:blur(5px)!important}
 #farmQuickActions #quickControlsHandle{flex:0 0 100%!important;width:100%!important;cursor:grab!important;touch-action:none!important;text-align:center!important;color:#fff!important;background:#34484a!important;border-radius:7px!important;padding:5px!important;font-weight:800!important;font-size:11px!important;user-select:none!important}
 #farmQuickActions #quickControlsHandle:active{cursor:grabbing!important}
-@media(max-width:600px){#farmQuickActions{max-width:95vw!important;flex-direction:row!important;align-items:center!important;}}
+@media(max-width:800px){#farmQuickActions{max-width:95vw!important;flex-direction:row!important;align-items:center!important;}}
 </style>
 <script id="draggable-quick-controls">
 (function(){
@@ -734,7 +734,7 @@ mesh(new THREE.BoxGeometry(8.7,.65,.75),signBoard,0,3.55,0,gateGroup);farmLabel(
 #panel #log{flex:0 0 100%!important;width:100%!important;max-height:42px!important}
 @media(min-width:1000px){#panel{left:165px!important;right:230px!important;max-height:38vh!important;bottom:8px!important}}
 @media(max-width:999px){#panel{left:5px!important;right:5px!important;bottom:5px!important;max-height:48vh!important;padding:7px!important;gap:5px!important}#panel>button{flex:1 1 105px!important;max-width:none!important;font-size:11px!important;padding:7px 5px!important}}
-@media(max-width:600px){#panel{left:5px!important;right:5px!important;bottom:5px!important;width:auto!important;max-height:54vh!important;max-width:none!important}#panel h1{font-size:13px!important}#panel>p{font-size:10px!important}#panel>button{flex:1 1 42%!important;min-width:0!important;max-width:none!important;font-size:10px!important}#panel>div{flex:1 1 100%!important;max-height:35vh!important}#help{z-index:2!important}}
+@media(max-width:800px){#panel{left:5px!important;right:5px!important;bottom:5px!important;width:auto!important;max-height:54vh!important;max-width:none!important}#panel h1{font-size:13px!important}#panel>p{font-size:10px!important}#panel>button{flex:1 1 42%!important;min-width:0!important;max-width:none!important;font-size:10px!important}#panel>div{flex:1 1 100%!important;max-height:35vh!important}#help{z-index:2!important}}
 </style>
 
 
@@ -745,7 +745,7 @@ mesh(new THREE.BoxGeometry(8.7,.65,.75),signBoard,0,3.55,0,gateGroup);farmLabel(
 <style id="new-game-button-visibility">
 #quickNewGame{background:linear-gradient(180deg,#ff9d45,#e45b22)!important;color:#fff!important;border:2px solid #ffe0a6!important;font-weight:900!important;box-shadow:0 0 0 2px #7b2c0c,0 4px 14px #000b!important;order:-1!important;position:relative;z-index:10005!important;padding:10px 13px!important;font-size:13px!important;}
 @media(max-width:999px){#quickNewGame{font-size:12px!important;padding:8px 10px!important;}}
-@media(max-width:600px){#farmQuickActions{top:28px!important;right:5px!important;z-index:10005!important}#quickNewGame{font-size:11px!important;padding:7px 9px!important;}}
+@media(max-width:800px){#farmQuickActions{top:28px!important;right:5px!important;z-index:10005!important}#quickNewGame{font-size:11px!important;padding:7px 9px!important;}}
 </style>
 
 <style id="hide-production-tips-panel">#productionTips{display:none!important;visibility:hidden!important}</style>
@@ -754,7 +754,7 @@ mesh(new THREE.BoxGeometry(8.7,.65,.75),signBoard,0,3.55,0,gateGroup);farmLabel(
 #farmQuickActions{touch-action:auto!important;display:flex!important;flex-wrap:wrap!important;max-width:min(94vw,620px)!important;align-items:center!important;justify-content:flex-end!important;background:rgba(8,18,19,.78)!important;border:1px solid #d6bd73!important;border-radius:12px!important;padding:7px!important;backdrop-filter:blur(5px)!important}
 #farmQuickActions #quickControlsHandle{flex:0 0 100%!important;width:100%!important;cursor:grab!important;touch-action:none!important;text-align:center!important;color:#fff!important;background:#34484a!important;border-radius:7px!important;padding:5px!important;font-weight:800!important;font-size:11px!important;user-select:none!important}
 #farmQuickActions #quickControlsHandle:active{cursor:grabbing!important}
-@media(max-width:600px){#farmQuickActions{max-width:95vw!important;flex-direction:row!important;align-items:center!important;}}
+@media(max-width:800px){#farmQuickActions{max-width:95vw!important;flex-direction:row!important;align-items:center!important;}}
 </style>
 <script id="draggable-quick-controls">
 (function(){
@@ -780,7 +780,7 @@ mesh(new THREE.BoxGeometry(8.7,.65,.75),signBoard,0,3.55,0,gateGroup);farmLabel(
 #panel #log{flex:0 0 100%!important;width:100%!important;max-height:42px!important}
 @media(min-width:1000px){#panel{left:165px!important;right:230px!important;max-height:38vh!important;bottom:8px!important}}
 @media(max-width:999px){#panel{left:5px!important;right:5px!important;bottom:5px!important;max-height:48vh!important;padding:7px!important;gap:5px!important}#panel>button{flex:1 1 105px!important;max-width:none!important;font-size:11px!important;padding:7px 5px!important}}
-@media(max-width:600px){#panel{left:5px!important;right:5px!important;bottom:5px!important;width:auto!important;max-height:54vh!important;max-width:none!important}#panel h1{font-size:13px!important}#panel>p{font-size:10px!important}#panel>button{flex:1 1 42%!important;min-width:0!important;max-width:none!important;font-size:10px!important}#panel>div{flex:1 1 100%!important;max-height:35vh!important}#help{z-index:2!important}}
+@media(max-width:800px){#panel{left:5px!important;right:5px!important;bottom:5px!important;width:auto!important;max-height:54vh!important;max-width:none!important}#panel h1{font-size:13px!important}#panel>p{font-size:10px!important}#panel>button{flex:1 1 42%!important;min-width:0!important;max-width:none!important;font-size:10px!important}#panel>div{flex:1 1 100%!important;max-height:35vh!important}#help{z-index:2!important}}
 </style>
 <style id="complete-farm-ui-refresh">
 /* Cohesive visual refresh: farm-management console, responsive controls and clearer contrast */
@@ -804,7 +804,7 @@ body{background:#10231b!important;font-family:Inter,system-ui,-apple-system,"Seg
 #help{background:linear-gradient(135deg,#092421eF,#15352eeF)!important;border:1px solid #5b9c84!important;box-shadow:0 4px 12px #0007}
 #zoomControls button{background:linear-gradient(180deg,#244b42,#0b2425)!important;border-color:#5eaa91!important;box-shadow:0 3px 9px #0007}
 #game canvas{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;filter:saturate(1.13) contrast(1.04)}
-@media(max-width:600px){#farmBrand{font-size:12px!important}#farmQuickActions{max-width:96vw!important}#quickControlsHandle{font-size:9px!important}}
+@media(max-width:800px){#farmBrand{font-size:12px!important}#farmQuickActions{max-width:96vw!important}#quickControlsHandle{font-size:9px!important}}
 </style>
 <style id="farm-controls-edge-layout">
 /* Raggruppa i comandi ai margini, lasciando libera la visuale centrale */
@@ -813,7 +813,7 @@ body{background:#10231b!important;font-family:Inter,system-ui,-apple-system,"Seg
 #farmCameraDock{left:10px!important;bottom:10px!important;width:168px!important;opacity:.86;}
 #farmCameraDock button{padding:4px!important;font-size:9px!important;}
 #help{left:10px!important;bottom:190px!important;max-width:168px;font-size:10px!important;opacity:.78;}
-@media(max-width:600px){
+@media(max-width:800px){
  #farmQuickActions{top:100px!important;left:5px!important;max-width:105px!important;gap:3px!important;}
  #farmQuickActions button{max-width:105px!important;padding:5px 6px!important;font-size:9px!important;}
  #farmCameraDock{left:5px!important;bottom:5px!important;width:108px!important;padding:4px!important;}
@@ -827,14 +827,14 @@ body{background:#10231b!important;font-family:Inter,system-ui,-apple-system,"Seg
 #farmControlsToggle{position:fixed;z-index:10005;left:10px;top:58px;background:#102b27ef;color:#ffe08a;border:1px solid #65a895;border-radius:10px;padding:7px 10px;width:auto;margin:0;font-size:11px;box-shadow:0 3px 9px #0007;}
 body.farm-controls-collapsed #farmQuickActions{display:none!important;}
 #farmViewSelector{left:auto!important;right:12px!important;top:112px!important;}
-@media(max-width:600px){#farmControlsToggle{left:5px!important;top:58px!important;padding:5px 7px!important;font-size:9px!important;}#farmViewSelector{right:5px!important;top:105px!important;max-width:112px!important;}}
+@media(max-width:800px){#farmControlsToggle{left:5px!important;top:58px!important;padding:5px 7px!important;font-size:9px!important;}#farmViewSelector{right:5px!important;top:105px!important;max-width:112px!important;}}
 </style>
 <button id="farmControlsToggle" type="button" aria-expanded="false" onclick="document.body.classList.toggle('farm-controls-collapsed');this.setAttribute('aria-expanded',String(!document.body.classList.contains('farm-controls-collapsed')));this.textContent=document.body.classList.contains('farm-controls-collapsed')?'☰ Comandi':'✕ Nascondi comandi'">☰ Comandi</button>
 <script id="farm-controls-foldaway-script">document.body.classList.add('farm-controls-collapsed');</script>
 
 <style id="mobile-performance-layout">
 /* Disposizione mobile più leggera e con pannelli meno invasivi. */
-@media(max-width:600px){
+@media(max-width:800px){
  #panel{right:5px!important;bottom:5px!important;width:146px!important;max-width:39vw!important;max-height:31vh!important;padding:5px!important;border-radius:9px!important;background:#10201be8!important}
  #panel h1{font-size:12px!important}#panel>p{display:none!important}
  #panel button{font-size:9px!important;padding:5px 4px!important;line-height:1.1!important}
@@ -857,7 +857,7 @@ body.farm-controls-collapsed #farmQuickActions{display:none!important;}
   panel.innerHTML='<b>🛍️ BOTTEGA · CLIENTI</b><div id="farmSalesText">Clienti in attesa…</div>';
   document.body.appendChild(panel);
   const css=document.createElement('style');
-  css.textContent='#farmSalesPulse{position:fixed;z-index:10012;right:8px;top:8px;width:180px;padding:8px 10px;background:rgba(7,28,24,.88);border:1px solid #d6bd68;border-radius:11px;color:#f7f0d1;font:10px system-ui;box-shadow:0 3px 12px #0007;pointer-events:none}#farmSalesPulse b{display:block;color:#ffe08a;font-size:10px;margin-bottom:3px}#farmSalesText{font-size:9px;line-height:1.35;color:#e5f1dc}@media(max-width:600px){#farmSalesPulse{top:8px;right:5px;width:112px;padding:5px 6px}#farmSalesPulse b{font-size:8px}#farmSalesText{font-size:7px}}';
+  css.textContent='#farmSalesPulse{position:fixed;z-index:10012;right:8px;top:8px;width:180px;padding:8px 10px;background:rgba(7,28,24,.88);border:1px solid #d6bd68;border-radius:11px;color:#f7f0d1;font:10px system-ui;box-shadow:0 3px 12px #0007;pointer-events:none}#farmSalesPulse b{display:block;color:#ffe08a;font-size:10px;margin-bottom:3px}#farmSalesText{font-size:9px;line-height:1.35;color:#e5f1dc}@media(max-width:800px){#farmSalesPulse{top:8px;right:5px;width:112px;padding:5px 6px}#farmSalesPulse b{font-size:8px}#farmSalesText{font-size:7px}}';
   document.head.appendChild(css);
   let soldEggs=0,soldSalumi=0,soldCrops=0,turn=0;
   const text=document.getElementById('farmSalesText');
@@ -882,7 +882,7 @@ body.farm-controls-collapsed #farmQuickActions{display:none!important;}
 </html>
 <style id="mobile-farm-layout-v2">
 /* Mobile-first layout: HUD in one compact scrollable strip, controls kept to the edges. */
-@media(max-width:600px){
+@media(max-width:800px){
   html,body,#game{width:100%;height:100%;height:100dvh;overflow:hidden}
   #farmTop{position:fixed;top:5px;left:5px;right:5px;z-index:20;display:block;pointer-events:none}
   #farmBrand{display:inline-block;max-width:145px;padding:5px 8px;border-radius:12px;font-size:12px;line-height:1.15}
@@ -928,7 +928,7 @@ body.farm-controls-collapsed #farmQuickActions{display:none!important;}
 #avatarPanel>button{font-size:10px;margin-top:5px;padding:7px}
 #avatarStatus{font-size:9px;line-height:1.25;color:#e5efdc;margin:5px 0}
 #avatarInteract{background:linear-gradient(180deg,#f6df95,#c89a42)!important;color:#26321f!important;border-color:#fff4!important;font-weight:900}
-@media(max-width:600px){#avatarPanel{right:5px;bottom:5px;width:124px;padding:5px}#avatarPanel .avTitle{font-size:9px}#avatarPad{gap:3px}#avatarPad button{padding:6px 1px;font-size:13px}#avatarPanel>button{font-size:9px;padding:5px;margin-top:3px}#avatarStatus{font-size:8px}}
+@media(max-width:800px){#avatarPanel{right:5px;bottom:5px;width:124px;padding:5px}#avatarPanel .avTitle{font-size:9px}#avatarPad{gap:3px}#avatarPad button{padding:6px 1px;font-size:13px}#avatarPanel>button{font-size:9px;padding:5px;margin-top:3px}#avatarStatus{font-size:8px}}
 </style>
 <div id="avatarPanel">
  <div class="avTitle">🧑‍🌾 IL TUO PERSONAGGIO</div>
@@ -1014,7 +1014,7 @@ body.farm-controls-collapsed #farmQuickActions{display:none!important;}
 
 <style id="mobile-avatar-foldaway">
 /* Su telefono il personaggio e il pad non coprono più la fattoria: si aprono solo quando servono. */
-@media(max-width:600px){
+@media(max-width:800px){
  #avatarPanel{display:none!important;right:5px!important;bottom:48px!important;width:124px!important;max-height:42dvh!important;overflow:auto!important;}
  body.avatar-controls-open #avatarPanel{display:block!important;}
  #avatarMobileToggle{display:block!important;position:fixed;right:5px;bottom:5px;z-index:10031;width:auto;margin:0;padding:7px 10px;border-radius:9px;background:linear-gradient(180deg,#315c50,#12302c);color:#fff;border:1px solid #6ab29a;font-size:10px;box-shadow:0 3px 9px #0008;touch-action:manipulation;}
