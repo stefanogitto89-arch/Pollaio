@@ -172,8 +172,8 @@ window.toggleFullAutomation=function(){const ids=['staffEggs','staffCrops','staf
  })();
  // Stradine agricole in terra battuta, con bordi morbidi per dare profondità al cortile.
  const pathMat=material(0xb99b72),pathEdge=material(0x8b7658);
- mesh(new THREE.BoxGeometry(5.2,.045,48),pathEdge,18,.035,0);mesh(new THREE.BoxGeometry(4.5,.055,48),pathMat,18,.06,0);
- mesh(new THREE.BoxGeometry(42,.045,4.2),pathEdge,0,.035,13);mesh(new THREE.BoxGeometry(41,.055,3.5),pathMat,0,.06,13);
+ mesh(new THREE.BoxGeometry(7.2,.045,66),pathEdge,18,.035,0);mesh(new THREE.BoxGeometry(6.2,.055,64),pathMat,18,.06,0);
+ mesh(new THREE.BoxGeometry(58,.045,6.2),pathEdge,0,.035,13);mesh(new THREE.BoxGeometry(56,.055,5.2),pathMat,0,.06,13);
  // Piccole chiazze di terreno lavorato vicino alla serra.
  const tilled=material(0x795b3b);mesh(new THREE.BoxGeometry(9,.04,7),tilled,0,.035,-25);
 // Orto coltivato: solchi, piantine e piccolo cartello.
@@ -403,9 +403,9 @@ mesh(new THREE.BoxGeometry(8.7,.65,.75),signBoard,0,3.55,0,gateGroup);farmLabel(
  let truckMoving=false,truckZ=-34;window.animateEggTruck=()=>{truck.visible=true;truckMoving=true;truckZ=-34;truck.position.set(-23,0,truckZ);truck.rotation.y=Math.PI/2;};
  // Strade per i clienti: strada pubblica esterna e vialetto d'ingresso fino al cancello.
  const roadMat=material(0x454a4a),roadStripe=material(0xf4d45c),parkingMat=material(0xb9c5b0);
- const publicRoad=mesh(new THREE.PlaneGeometry(5.5,70),roadMat,-23,.04,0);publicRoad.rotation.x=-Math.PI/2;
+ const publicRoad=mesh(new THREE.PlaneGeometry(7.5,88),roadMat,-23,.04,0);publicRoad.rotation.x=-Math.PI/2;
  // Eliminato il vialetto interno; resta solo la strada esterna sul fianco.
- for(let z=-32;z<=32;z+=4)mesh(new THREE.BoxGeometry(.12,.035,1.8),roadStripe,-23,.075,z);
+ for(let z=-40;z<=40;z+=4)mesh(new THREE.BoxGeometry(.16,.035,2),roadStripe,-23,.075,z);
  // parcheggio visitatori a lato del vialetto
  mesh(new THREE.PlaneGeometry(10,7),parkingMat,-14,.04,16).rotation.x=-Math.PI/2;
  for(let x=-18;x<=-10;x+=2.5)mesh(new THREE.BoxGeometry(.08,.05,6),white,x,.08,16);
