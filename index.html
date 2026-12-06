@@ -83,7 +83,23 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  mesh(new THREE.SphereGeometry(.055,8,6),black,.37,.69,.19,g);
  for(const s of [-1,1])mesh(new THREE.CylinderGeometry(.025,.025,.2,6),yellow,-.05,.17,s*.14,g);
  chickenList.push({g,x,z,phase:Math.random()*6.28,walk:Math.random()*.7+.25})}
- for(let i=0;i<24;i++)chicken((Math.random()-.5)*15,(Math.random()-.5)*13);
+ // La scena mostra il numero effettivo di galline (con limite grafico di 600 per fluidità).
+ function syncChickenPopulation(count){
+  const visualCount=Math.max(0,Math.min(600,Math.floor(count)));
+  while(chickenList.length<visualCount){
+   const i=chickenList.length;
+   // Distribuzione a griglia leggermente irregolare nel recinto, per evitare ammassi casuali.
+   const cols=24,rows=Math.ceil(visualCount/cols);
+   const x=-11.2+(i%cols)*.95+(Math.random()-.5)*.28;
+   const z=-8.8+Math.floor(i/cols)*(17.6/Math.max(1,rows-1))+(Math.random()-.5)*.3;
+   chicken(x,z);
+  }
+  while(chickenList.length>visualCount){
+   const h=chickenList.pop();scene.remove(h.g);
+  }
+ }
+ window.syncChickenPopulation=syncChickenPopulation;
+ syncChickenPopulation(100);
  // egg pickup truck, stylized 3D van
  const truck=new THREE.Group();scene.add(truck);truck.position.set(-23,.0,7);truck.visible=false;
  mesh(new THREE.BoxGeometry(3.2,1.1,1.5),material(0xf2f2e8),0,.85,0,truck);
@@ -118,10 +134,10 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
   el('expand').disabled=state.money<2000||state.expanded;
   el('pause').textContent=state.paused?'▶ Riprendi':'⏸ Pausa';
  }
- el('buyhens').addEventListener('click',()=>{if(state.money<500){note('Cassa insufficiente!');return}state.money-=500;state.hens+=50;note('Acquistate 50 galline! Ora pascolano nel giardino.');update()});
+ el('buyhens').addEventListener('click',()=>{if(state.money<500){note('Cassa insufficiente!');return}state.money-=500;state.hens+=50;if(window.syncChickenPopulation)window.syncChickenPopulation(state.hens);note('Acquistate 50 galline! Nel recinto ora se ne vedono '+Math.min(state.hens,600)+'.');update()});
  el('buyfeed').addEventListener('click',()=>{if(state.money<150){note('Cassa insufficiente!');return}state.money-=150;state.feed+=250;note('Comprati 250 kg di mangime.');update()});
  el('sell').addEventListener('click',()=>{if(!state.eggs){note('Non ci sono uova da vendere: attendi la produzione.');return}const n=state.eggs;const gain=Math.round(n*30)/100;state.money+=gain;state.eggs=0;if(window.animateEggTruck)window.animateEggTruck();note('🚚 Il camion è arrivato a ritirare '+n+' uova! Incasso €'+gain.toFixed(2));update()});
- el('expand').addEventListener('click',()=>{if(state.money<2000||state.expanded){note('Non puoi espandere adesso.');return}state.money-=2000;state.expanded=true;state.hens+=200;note('Giardino e capannone ampliati! +200 galline.');update()});
+ el('expand').addEventListener('click',()=>{if(state.money<2000||state.expanded){note('Non puoi espandere adesso.');return}state.money-=2000;state.expanded=true;state.hens+=200;if(window.syncChickenPopulation)window.syncChickenPopulation(state.hens);note('Capannone ampliato e aggiunte 200 galline! Nel recinto ora se ne vedono '+Math.min(state.hens,600)+'.');update()});
  el('pause').addEventListener('click',()=>{state.paused=!state.paused;note(state.paused?'Simulazione in pausa.':'Simulazione ripresa.');update()});
  setInterval(()=>{if(state.paused)return;state.day++;const consumption=Math.ceil(state.hens*.12);if(state.feed>=consumption){state.feed-=consumption;const produced=Math.floor(state.hens*.72);state.eggs+=produced;note('Giorno '+state.day+': prodotte '+produced+' uova.')}else{state.feed=0;note('Mangime esaurito! Acquista mangime per riprendere la produzione.')}update()},8000);
  update();note('Gioco avviato. Premi Pausa per fermare o Riprendi per continuare.');
