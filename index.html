@@ -25,7 +25,7 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  <div class="stat">🐔 Galline<b id="hens">100</b></div>
  <div class="stat">🥚 Uova<b id="eggs">0</b></div>
  <div class="stat">🌾 Mangime<b id="feed">500 kg</b></div>
- <div class="stat">📅 Giorno<b id="day">1</b></div><div class="stat">🐣 Pulcini<b id="chicks">0</b></div><div class="stat">🐤 Giovani<b id="young">0</b></div><div class="stat">🏠 Pollai<b id="coops">1</b></div><div class="stat">🐖 Maiali<b id="pigs">0</b></div>
+ <div class="stat">📅 Giorno<b id="day">1</b></div><div class="stat">🐣 Pulcini<b id="chicks">0</b></div><div class="stat">🐤 Giovani<b id="young">0</b></div><div class="stat">🏠 Pollai<b id="coops">1</b></div><div class="stat">🐖 Maiali<b id="pigs">0</b></div><div class="stat">🥓 Salumi<b id="salumi">0</b></div>
 </div>
 <div id="panel">
  <h1>🏡 Azienda Avicola</h1>
@@ -33,7 +33,7 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  <button id="buyhens">Acquista 50 galline — €500</button>
  <button id="buyfeed">Compra 250 kg mangime — €150</button>
  <button id="sell">Vendi uova (tutte) — €0,30/uovo</button>
- <button id="expand">Costruisci un altro pollaio — €2.000</button><button id="incubate">Incuba 10 uova → 5 pulcini</button><button id="buypigs">Acquista 5 maiali — €750</button><button id="sellpigs">Vendi tutti i maiali — €250/capo</button><button id="pigcustomer">Cliente acquista 1 maiale — €300</button>
+ <button id="expand">Costruisci un altro pollaio — €2.000</button><button id="incubate">Incuba 10 uova → 5 pulcini</button><button id="buypigs">Acquista 5 maiali — €750</button><button id="sellpigs">Vendi tutti i maiali — €250/capo</button><button id="pigcustomer">Cliente acquista 1 maiale — €300</button><button id="makesalumi">Trasforma 1 maiale in 20 salumi</button>
  <button id="pause">⏸ Pausa</button>
  <div id="log">Benvenuto! La produzione parte automaticamente.</div>
 </div>
@@ -113,9 +113,15 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  }
  window.syncChickenPopulation=syncChickenPopulation;
  syncChickenPopulation(100);
- // Allevamento suini con recinto separato, collocato all'interno dell'azienda.
+ // Allevamento suini: recinto dedicato e capannone separato dalla zona avicola.
  const pigList=[];
- makePen(0,6,8,5,wood);
+ makePen(17,-4,9,7,wood);
+ const pigBarn=new THREE.Group();pigBarn.position.set(17,0,-9);scene.add(pigBarn);
+ mesh(new THREE.BoxGeometry(8,3.2,5),cream,0,1.6,0,pigBarn);
+ mesh(new THREE.BoxGeometry(4.5,.25,6),red,-1.8,3.25,0,pigBarn).rotation.z=-.5;
+ mesh(new THREE.BoxGeometry(4.5,.25,6),red,1.8,3.25,0,pigBarn).rotation.z=.5;
+ mesh(new THREE.BoxGeometry(1.5,2,.15),wood,0,1,2.55,pigBarn);
+ mesh(new THREE.BoxGeometry(3,.55,.12),yellow,0,2.45,2.58,pigBarn);
  function makePig(x,z){
   const g=new THREE.Group();g.position.set(x,.12,z);scene.add(g);
   const pink=material(0xf0a0a5),snout=material(0xe7838b),hoof=material(0x76504b),eye=material(0x352323);
@@ -129,10 +135,17 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  window.syncPigPopulation=n=>{
   while(pigList.length){const p=pigList.pop();scene.remove(p.g)}
   const count=Math.max(0,Math.min(50,Math.floor(n)));
-  for(let i=0;i<count;i++){const x=-3.4+(i%5)*1.5,z=4.2+Math.floor(i/5)*.65;makePig(x+(Math.random()-.5)*.25,z+(Math.random()-.5)*.25)}
+  for(let i=0;i<count;i++){const x=14+(i%5)*1.25,z=-6.5+Math.floor(i/5)*.85;makePig(x+(Math.random()-.5)*.25,z+(Math.random()-.5)*.25)}
  };
- // Recinto separato per la vendita al dettaglio, fuori dal recinto aziendale.
- makePen(16,12.8,7,4,wood);
+ // Negozio di salumi vicino all'allevamento: edificio, insegna e vetrina.
+ const shop=new THREE.Group();shop.position.set(25,0,-1);scene.add(shop);
+ mesh(new THREE.BoxGeometry(7,3.4,5),cream,0,1.7,0,shop);
+ mesh(new THREE.BoxGeometry(4,.25,6),green,-1.6,3.45,0,shop).rotation.z=-.45;
+ mesh(new THREE.BoxGeometry(4,.25,6),green,1.6,3.45,0,shop).rotation.z=.45;
+ mesh(new THREE.BoxGeometry(1.2,2,.15),wood,-2.1,1,2.55,shop);
+ mesh(new THREE.BoxGeometry(3.6,.65,.16),red,0,2.65,2.58,shop);
+ mesh(new THREE.BoxGeometry(2.2,1.05,.12),material(0x9bdcf7,.3),1.15,1.35,2.56,shop);
+ for(let i=0;i<4;i++){mesh(new THREE.BoxGeometry(.55,.35,.45),wood,-1.4+i*.8,.65,1.25,shop);mesh(new THREE.SphereGeometry(.18,8,6),material(0xb84b3c),-1.4+i*.8,.92,1.25,shop)}
  const visitors=[];
  function makeVisitor(x,z,color){
   const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
@@ -143,7 +156,7 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
   for(const sx of [-.3,.3])mesh(new THREE.CylinderGeometry(.055,.06,.5,6),skin,sx,.98,0,g);
   visitors.push({g,x,z,phase:Math.random()*6.28});
  }
- makeVisitor(12.2,10.8,0x356fce);makeVisitor(13.5,10.6,0xd94a3f);makeVisitor(14.5,11.1,0xe9b83b);
+ makeVisitor(22.2,3.2,0x356fce);makeVisitor(23.3,3.5,0xd94a3f);makeVisitor(24.2,3.1,0xe9b83b);
 
 
  // Recinti dedicati ai pulcini e ai polli giovani: separati dal gruppo adulto.
@@ -226,16 +239,16 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
 <script>
 (()=>{
  window.addEventListener('error',e=>{const log=document.getElementById('log');if(log)log.textContent='Errore del gioco: '+e.message+' (riprova aggiornando la pagina)'});
- const state={money:2500,hens:100,eggs:0,feed:500,day:1,chicks:0,young:0,coops:1,pigs:0,paused:false};
+ const state={money:2500,hens:100,eggs:0,feed:500,day:1,chicks:0,young:0,coops:1,pigs:0,salumi:20,paused:false};
  const el=id=>document.getElementById(id);
  function note(msg){el('log').textContent=msg}
  function update(){
   el('money').textContent='€ '+state.money.toLocaleString('it-IT');
   el('hens').textContent=state.hens;el('eggs').textContent=state.eggs;
-  el('feed').textContent=state.feed+' kg';el('day').textContent=state.day;el('chicks').textContent=state.chicks;el('young').textContent=state.young;el('coops').textContent=state.coops;el('pigs').textContent=state.pigs;
+  el('feed').textContent=state.feed+' kg';el('day').textContent=state.day;el('chicks').textContent=state.chicks;el('young').textContent=state.young;el('coops').textContent=state.coops;el('pigs').textContent=state.pigs;el('salumi').textContent=state.salumi;
   el('buyhens').disabled=state.money<500;el('buyfeed').disabled=state.money<150;
   el('expand').disabled=state.money<2000;el('buypigs').disabled=state.money<750;
-  el('pause').textContent=state.paused?'▶ Riprendi':'⏸ Pausa';el('pigcustomer').disabled=state.pigs<1;
+  el('pause').textContent=state.paused?'▶ Riprendi':'⏸ Pausa';el('pigcustomer').disabled=state.pigs<1;el('makesalumi').disabled=state.pigs<1;
  }
  el('buyhens').addEventListener('click',()=>{if(state.money<500){note('Cassa insufficiente!');return}state.money-=500;state.hens+=50;if(window.syncChickenPopulation)window.syncChickenPopulation(state.hens);note('Acquistate 50 galline! Nel recinto ora se ne vedono '+Math.min(state.hens,600)+'.');update()});
  el('buyfeed').addEventListener('click',()=>{if(state.money<150){note('Cassa insufficiente!');return}state.money-=150;state.feed+=250;note('Comprati 250 kg di mangime.');update()});
@@ -244,9 +257,10 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  el('incubate').addEventListener('click',()=>{if(state.eggs<10){note('Servono almeno 10 uova per incubare.');return}state.eggs-=10;state.chicks+=5;if(window.syncChickPopulation)window.syncChickPopulation(state.chicks);note('🐣 Incubazione avviata: 5 pulcini sono nel recinto dedicato!');update()});
  el('buypigs').addEventListener('click',()=>{if(state.money<750){note('Cassa insufficiente!');return}state.money-=750;state.pigs+=5;if(window.syncPigPopulation)window.syncPigPopulation(state.pigs);note('🐖 Acquistati 5 maiali e inseriti nel recinto suini!');update()});
  el('sellpigs').addEventListener('click',()=>{if(!state.pigs){note('Non hai maiali da vendere.');return}const n=state.pigs;state.money+=n*250;state.pigs=0;if(window.syncPigPopulation)window.syncPigPopulation(0);note('Venduti '+n+' maiali. Incasso €'+(n*250).toLocaleString('it-IT')+'.');update()});
- el('pigcustomer').addEventListener('click',()=>{if(state.pigs<1){note('Non ci sono maiali disponibili.');return}state.pigs--;state.money+=300;if(window.syncPigPopulation)window.syncPigPopulation(state.pigs);note('🧑‍🌾 Un cliente è venuto al recinto e ha acquistato 1 maiale per €300!');update()});
+ el('pigcustomer').addEventListener('click',()=>{if(state.pigs<1){note('Non ci sono maiali disponibili.');return}state.pigs--;state.money+=300;if(window.syncPigPopulation)window.syncPigPopulation(state.pigs);note('Venduto un maiale al cliente per €300.');update()});
+ el('makesalumi').addEventListener('click',()=>{if(state.pigs<1){note('Servono maiali per produrre salumi.');return}state.pigs--;state.salumi+=20;if(window.syncPigPopulation)window.syncPigPopulation(state.pigs);note('🥓 Lavorazione completata: 20 salumi aggiunti al negozio.');update()});
  el('pause').addEventListener('click',()=>{state.paused=!state.paused;note(state.paused?'Simulazione in pausa.':'Simulazione ripresa.');update()});
- setInterval(()=>{if(state.paused)return;state.day++;const consumption=Math.ceil((state.hens+state.young)*.12+state.pigs*.8);if(state.feed>=consumption){state.feed-=consumption;const produced=Math.floor(state.hens*.72);state.eggs+=produced;note('Giorno '+state.day+': prodotte '+produced+' uova.')}else{state.feed=0;note('Mangime esaurito! Acquista mangime per riprendere la produzione.')}if(state.chicks>0){const matured=Math.min(state.chicks,Math.max(1,Math.floor(state.chicks/3)));state.chicks-=matured;state.young+=matured;if(window.syncChickPopulation)window.syncChickPopulation(state.chicks);if(window.syncYoungPopulation)window.syncYoungPopulation(state.young);note('🐤 '+matured+' pulcini sono diventati giovani polli e sono passati nel recinto giovani.')}if(state.young>=10){const matured=Math.floor(state.young/10);state.young-=matured*10;state.hens+=matured*10;if(window.syncYoungPopulation)window.syncYoungPopulation(state.young);if(window.syncChickenPopulation)window.syncChickenPopulation(state.hens);note('🐔 '+(matured*10)+' giovani sono diventati galline adulte!')}update()},8000);
+ setInterval(()=>{if(state.paused)return;state.day++;if(state.salumi>0){const sold=Math.min(state.salumi,1+Math.floor(Math.random()*3));state.salumi-=sold;state.money+=sold*25;note('🛍️ Clienti entrati autonomamente nel negozio: venduti '+sold+' salumi. Incasso €'+(sold*25)+'.')}const consumption=Math.ceil((state.hens+state.young)*.12+state.pigs*.8);if(state.feed>=consumption){state.feed-=consumption;const produced=Math.floor(state.hens*.72);state.eggs+=produced;note('Giorno '+state.day+': prodotte '+produced+' uova.')}else{state.feed=0;note('Mangime esaurito! Acquista mangime per riprendere la produzione.')}if(state.chicks>0){const matured=Math.min(state.chicks,Math.max(1,Math.floor(state.chicks/3)));state.chicks-=matured;state.young+=matured;if(window.syncChickPopulation)window.syncChickPopulation(state.chicks);if(window.syncYoungPopulation)window.syncYoungPopulation(state.young);note('🐤 '+matured+' pulcini sono diventati giovani polli e sono passati nel recinto giovani.')}if(state.young>=10){const matured=Math.floor(state.young/10);state.young-=matured*10;state.hens+=matured*10;if(window.syncYoungPopulation)window.syncYoungPopulation(state.young);if(window.syncChickenPopulation)window.syncChickenPopulation(state.hens);note('🐔 '+(matured*10)+' giovani sono diventati galline adulte!')}update()},8000);
  update();note('Gioco avviato. Premi Pausa per fermare o Riprendi per continuare.');
 })();
 </script>
