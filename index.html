@@ -84,15 +84,19 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  // flowers scatter
  for(let i=0;i<65;i++){const x=(Math.random()-.5)*23,z=(Math.random()-.5)*17;if(z<-2&&Math.abs(x)<5)continue;mesh(new THREE.SphereGeometry(.12,6,6),material([0xffdf46,0xff85b3,0xffffff,0xb99aff][i%4]),x,.12,z)}
  // chicken 3D models and wander
- const chickenList=[];
- function chicken(x,z){const g=new THREE.Group();g.position.set(x,.18,z);scene.add(g);
+ const chickenList=[], chickList=[], youngList=[];
+ function chicken(x,z,kind='adult'){const g=new THREE.Group();g.position.set(x,.18,z);scene.add(g);
  mesh(new THREE.SphereGeometry(.38,12,10),white,0,.42,0,g).scale.set(1.2,.82,1);
  mesh(new THREE.SphereGeometry(.17,10,8),white,.32,.67,.06,g);
  mesh(new THREE.ConeGeometry(.075,.18,5),yellow,.49,.65,.06,g).rotation.z=-Math.PI/2;
  mesh(new THREE.SphereGeometry(.075,8,6),red,.3,.84,.05,g);
  mesh(new THREE.SphereGeometry(.055,8,6),black,.37,.69,.19,g);
  for(const s of [-1,1])mesh(new THREE.CylinderGeometry(.025,.025,.2,6),yellow,-.05,.17,s*.14,g);
- chickenList.push({g,x,z,phase:Math.random()*6.28,walk:Math.random()*.7+.25})}
+ const bird={g,x,z,phase:Math.random()*6.28,walk:Math.random()*.7+.25};
+  if(kind==='chick'){g.scale.setScalar(.48);chickList.push(bird)}
+  else if(kind==='young'){g.scale.setScalar(.82);youngList.push(bird)}
+  else {g.scale.setScalar(1.35);chickenList.push(bird)}
+  return g}
  // La scena mostra il numero effettivo di galline (con limite grafico di 600 per fluidità).
  function syncChickenPopulation(count){
   // Rigenera la disposizione completa, così ogni incremento è subito visibile e ordinato.
@@ -109,6 +113,29 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  }
  window.syncChickenPopulation=syncChickenPopulation;
  syncChickenPopulation(100);
+ // Recinti dedicati ai pulcini e ai polli giovani: separati dal gruppo adulto.
+ function makePen(cx,cz,w,d,mat){
+  const railY=.48,post=.09;
+  for(let x=cx-w/2;x<=cx+w/2+.01;x+=1.1){mesh(new THREE.BoxGeometry(post,.75,post),wood,x,.37,cz-d/2);mesh(new THREE.BoxGeometry(post,.75,post),wood,x,.37,cz+d/2)}
+  for(let z=cz-d/2;z<=cz+d/2+.01;z+=1.1){mesh(new THREE.BoxGeometry(post,.75,post),wood,cx-w/2,.37,z);mesh(new THREE.BoxGeometry(post,.75,post),wood,cx+w/2,.37,z)}
+  for(const z of [cz-d/2,cz+d/2])mesh(new THREE.BoxGeometry(w,.08,.08),mat,cx,railY,z);
+  for(const x of [cx-w/2,cx+w/2])mesh(new THREE.BoxGeometry(.08,.08,d),mat,x,railY,cz);
+  mesh(new THREE.BoxGeometry(w,.04,d),darkGrass,cx,.025,cz);
+ }
+ makePen(-8,14,9,7,wood);makePen(8,14,9,7,material(0x9aaf75));
+ // synchronize birds in nursery pens, represented one-to-one up to 300 per group
+ function syncGroup(list,count,kind,cx,cz,w,d){
+  const target=Math.min(300,Math.max(0,Math.floor(count)));
+  while(list.length){const b=list.pop();scene.remove(b.g)}
+  for(let i=0;i<target;i++){
+   const cols=12,rows=Math.ceil(target/cols);
+   const x=cx-w/2+.35+(i%cols)*(Math.max(.2,w-.7)/Math.max(1,Math.min(cols,target)));
+   const z=cz-d/2+.35+Math.floor(i/cols)*(Math.max(.2,d-.7)/Math.max(1,rows-1));
+   chicken(x+(Math.random()-.5)*.12,z+(Math.random()-.5)*.12,kind);
+  }
+ }
+ window.syncChickPopulation=n=>syncGroup(chickList,n,'chick',-8,14,9,7);
+ window.syncYoungPopulation=n=>syncGroup(youngList,n,'young',8,14,9,7);
  // egg pickup truck, stylized 3D van
  const truck=new THREE.Group();scene.add(truck);truck.position.set(-23,.0,7);truck.visible=false;
  mesh(new THREE.BoxGeometry(3.2,1.1,1.5),material(0xf2f2e8),0,.85,0,truck);
@@ -124,7 +151,7 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;theta-=(e.clientX-lastX)*.006;phi+=(e.clientY-lastY)*.006;lastX=e.clientX;lastY=e.clientY;cameraUpdate()});renderer.domElement.addEventListener('pointerup',()=>drag=false);
  renderer.domElement.addEventListener('wheel',e=>{radius=Math.max(14,Math.min(48,radius+e.deltaY*.025));cameraUpdate()},{passive:true});
  cameraUpdate();const clock=new THREE.Clock();
- function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();chickenList.forEach((h,i)=>{h.g.position.x=h.x+Math.sin(t*.45*h.walk+h.phase)*.85;h.g.position.z=h.z+Math.cos(t*.35*h.walk+h.phase)*.7;h.g.rotation.y=Math.sin(t*.25+h.phase)*.35;h.g.position.y=.18+Math.abs(Math.sin(t*5+h.phase))*.035});
+ function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();[...chickenList,...chickList,...youngList].forEach((h,i)=>{h.g.position.x=h.x+Math.sin(t*.45*h.walk+h.phase)*.85;h.g.position.z=h.z+Math.cos(t*.35*h.walk+h.phase)*.7;h.g.rotation.y=Math.sin(t*.25+h.phase)*.35;h.g.position.y=.18+Math.abs(Math.sin(t*5+h.phase))*.035});
  if(truckMoving){truckX+=.12;truck.position.x=truckX;if(truckX>24){truckMoving=false;truck.visible=false}}
  renderer.render(scene,camera)}animate();
  addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
@@ -147,9 +174,9 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  el('buyfeed').addEventListener('click',()=>{if(state.money<150){note('Cassa insufficiente!');return}state.money-=150;state.feed+=250;note('Comprati 250 kg di mangime.');update()});
  el('sell').addEventListener('click',()=>{if(!state.eggs){note('Non ci sono uova da vendere: attendi la produzione.');return}const n=state.eggs;const gain=Math.round(n*30)/100;state.money+=gain;state.eggs=0;if(window.animateEggTruck)window.animateEggTruck();note('🚚 Il camion è arrivato a ritirare '+n+' uova! Incasso €'+gain.toFixed(2));update()});
  el('expand').addEventListener('click',()=>{if(state.money<2000){note('Cassa insufficiente!');return}state.money-=2000;state.coops++;if(window.addCoopBuilding)window.addCoopBuilding();state.hens+=200;if(window.syncChickenPopulation)window.syncChickenPopulation(state.hens);note('Costruito il pollaio numero '+state.coops+'! Capacità ampliata: +200 galline.');update()});
- el('incubate').addEventListener('click',()=>{if(state.eggs<10){note('Servono almeno 10 uova per incubare.');return}state.eggs-=10;state.chicks+=5;note('🐣 Incubazione avviata: 5 pulcini sono nati! Cresceranno nei prossimi giorni.');update()});
+ el('incubate').addEventListener('click',()=>{if(state.eggs<10){note('Servono almeno 10 uova per incubare.');return}state.eggs-=10;state.chicks+=5;if(window.syncChickPopulation)window.syncChickPopulation(state.chicks);note('🐣 Incubazione avviata: 5 pulcini sono nel recinto dedicato!');update()});
  el('pause').addEventListener('click',()=>{state.paused=!state.paused;note(state.paused?'Simulazione in pausa.':'Simulazione ripresa.');update()});
- setInterval(()=>{if(state.paused)return;state.day++;const consumption=Math.ceil((state.hens+state.young)*.12);if(state.feed>=consumption){state.feed-=consumption;const produced=Math.floor(state.hens*.72);state.eggs+=produced;note('Giorno '+state.day+': prodotte '+produced+' uova.')}else{state.feed=0;note('Mangime esaurito! Acquista mangime per riprendere la produzione.')}if(state.chicks>0){const matured=Math.min(state.chicks,Math.max(1,Math.floor(state.chicks/3)));state.chicks-=matured;state.young+=matured;note('🐤 '+matured+' pulcini sono diventati giovani polli.')}if(state.young>=10){const matured=Math.floor(state.young/10);state.young-=matured*10;state.hens+=matured*10;if(window.syncChickenPopulation)window.syncChickenPopulation(state.hens);note('🐔 '+(matured*10)+' giovani sono diventati galline adulte!')}update()},8000);
+ setInterval(()=>{if(state.paused)return;state.day++;const consumption=Math.ceil((state.hens+state.young)*.12);if(state.feed>=consumption){state.feed-=consumption;const produced=Math.floor(state.hens*.72);state.eggs+=produced;note('Giorno '+state.day+': prodotte '+produced+' uova.')}else{state.feed=0;note('Mangime esaurito! Acquista mangime per riprendere la produzione.')}if(state.chicks>0){const matured=Math.min(state.chicks,Math.max(1,Math.floor(state.chicks/3)));state.chicks-=matured;state.young+=matured;if(window.syncChickPopulation)window.syncChickPopulation(state.chicks);if(window.syncYoungPopulation)window.syncYoungPopulation(state.young);note('🐤 '+matured+' pulcini sono diventati giovani polli e sono passati nel recinto giovani.')}if(state.young>=10){const matured=Math.floor(state.young/10);state.young-=matured*10;state.hens+=matured*10;if(window.syncYoungPopulation)window.syncYoungPopulation(state.young);if(window.syncChickenPopulation)window.syncChickenPopulation(state.hens);note('🐔 '+(matured*10)+' giovani sono diventati galline adulte!')}update()},8000);
  update();note('Gioco avviato. Premi Pausa per fermare o Riprendi per continuare.');
 })();
 </script>
