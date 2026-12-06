@@ -25,7 +25,7 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  <div class="stat">🐔 Galline<b id="hens">100</b></div>
  <div class="stat">🥚 Uova<b id="eggs">0</b></div>
  <div class="stat">🌾 Mangime<b id="feed">500 kg</b></div>
- <div class="stat">📅 Giorno<b id="day">1</b></div>
+ <div class="stat">📅 Giorno<b id="day">1</b></div><div class="stat">🐣 Pulcini<b id="chicks">0</b></div><div class="stat">🐤 Giovani<b id="young">0</b></div><div class="stat">🏠 Pollai<b id="coops">1</b></div>
 </div>
 <div id="panel">
  <h1>🏡 Azienda Avicola</h1>
@@ -33,7 +33,7 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  <button id="buyhens">Acquista 50 galline — €500</button>
  <button id="buyfeed">Compra 250 kg mangime — €150</button>
  <button id="sell">Vendi uova (tutte) — €0,30/uovo</button>
- <button id="expand">Espandi capannone — €2.000</button>
+ <button id="expand">Costruisci un altro pollaio — €2.000</button><button id="incubate">Incuba 10 uova → 5 pulcini</button>
  <button id="pause">⏸ Pausa</button>
  <div id="log">Benvenuto! La produzione parte automaticamente.</div>
 </div>
@@ -61,13 +61,23 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
  for(let z=-10;z<=10;z+=1.3){mesh(new THREE.BoxGeometry(.12,.85,.12),wood,-13,.42,z);mesh(new THREE.BoxGeometry(.12,.85,.12),wood,13,.42,z)}
  for(const z of [-10,10])for(const y of [.35,.7])mesh(new THREE.BoxGeometry(26,.1,.1),wood,0,y,z);
  for(const x of [-13,13])for(const y of [.35,.7])mesh(new THREE.BoxGeometry(.1,.1,20),wood,x,y,0);
- // coop structure
- const coop=new THREE.Group();scene.add(coop);
- mesh(new THREE.BoxGeometry(9,3.2,6),cream,0,1.6,-5,coop);
- mesh(new THREE.BoxGeometry(5,.25,7),red,-2.1,3.35,-5,coop).rotation.z=-.52;
- mesh(new THREE.BoxGeometry(5,.25,7),red,2.1,3.35,-5,coop).rotation.z=.52;
- mesh(new THREE.BoxGeometry(1.3,2,.15),wood,-3.3,1,-1.92,coop);
- for(let i=0;i<5;i++){mesh(new THREE.BoxGeometry(.8,.65,.25),wood,-3.2+i*1.6,.85,-1.65,coop);mesh(new THREE.BoxGeometry(.5,.18,.2),yellow,-3.2+i*1.6,.52,-1.5,coop)}
+ // Pollai costruibili: ogni acquisto aggiunge una struttura tridimensionale visibile.
+ const coopList=[];
+ function buildCoop(index){
+  const g=new THREE.Group();scene.add(g);
+  const positions=[[0,-5],[7,-14],[-7,-14],[14,-14],[-14,-14],[7,2],[-7,2],[14,2],[-14,2]];
+  const p=positions[(index-1)%positions.length];g.position.set(p[0],0,p[1]);
+  const s=index===1?1:.82;
+  mesh(new THREE.BoxGeometry(9*s,3.2*s,6*s),cream,0,1.6*s,0,g);
+  mesh(new THREE.BoxGeometry(5*s,.25*s,7*s),red,-2.1*s,3.35*s,0,g).rotation.z=-.52;
+  mesh(new THREE.BoxGeometry(5*s,.25*s,7*s),red,2.1*s,3.35*s,0,g).rotation.z=.52;
+  mesh(new THREE.BoxGeometry(1.3*s,2*s,.15*s),wood,-3.3*s,1*s,1.55*s,g);
+  for(let i=0;i<5;i++){mesh(new THREE.BoxGeometry(.8*s,.65*s,.25*s),wood,-3.2*s+i*1.6*s,.85*s,1.7*s,g);mesh(new THREE.BoxGeometry(.5*s,.18*s,.2*s),yellow,-3.2*s+i*1.6*s,.52*s,1.85*s,g)}
+  coopList.push(g);return g;
+ }
+ buildCoop(1);
+ window.addCoopBuilding=()=>buildCoop(coopList.length+1);
+ window.getCoopCount=()=>coopList.length;
  // trees
  function tree(x,z,scale=1){mesh(new THREE.CylinderGeometry(.22*scale,.35*scale,2*scale,8),wood,x,scale,z);mesh(new THREE.SphereGeometry(1.25*scale,12,10),green,x,2*scale,z);mesh(new THREE.SphereGeometry(.85*scale,10,8),material(0x3e8b3c),x+.45*scale,2.6*scale,z+.15*scale)}
  tree(-10,-7,1.2);tree(10,-6,1.1);tree(-10,7,1.25);tree(10,7,.9);tree(7,0,.8);
@@ -122,23 +132,24 @@ button:disabled{opacity:.45}#log{font-size:12px;color:#cbd6c3;max-height:80px;ov
 </script>
 <script>
 (()=>{
- const state={money:2500,hens:100,eggs:0,feed:500,day:1,expanded:false,paused:false};
+ const state={money:2500,hens:100,eggs:0,feed:500,day:1,chicks:0,young:0,coops:1,paused:false};
  const el=id=>document.getElementById(id);
  function note(msg){el('log').textContent=msg}
  function update(){
   el('money').textContent='€ '+state.money.toLocaleString('it-IT');
   el('hens').textContent=state.hens;el('eggs').textContent=state.eggs;
-  el('feed').textContent=state.feed+' kg';el('day').textContent=state.day;
+  el('feed').textContent=state.feed+' kg';el('day').textContent=state.day;el('chicks').textContent=state.chicks;el('young').textContent=state.young;el('coops').textContent=state.coops;
   el('buyhens').disabled=state.money<500;el('buyfeed').disabled=state.money<150;
-  el('expand').disabled=state.money<2000||state.expanded;
+  el('expand').disabled=state.money<2000;
   el('pause').textContent=state.paused?'▶ Riprendi':'⏸ Pausa';
  }
  el('buyhens').addEventListener('click',()=>{if(state.money<500){note('Cassa insufficiente!');return}state.money-=500;state.hens+=50;if(window.syncChickenPopulation)window.syncChickenPopulation(state.hens);note('Acquistate 50 galline! Nel recinto ora se ne vedono '+Math.min(state.hens,600)+'.');update()});
  el('buyfeed').addEventListener('click',()=>{if(state.money<150){note('Cassa insufficiente!');return}state.money-=150;state.feed+=250;note('Comprati 250 kg di mangime.');update()});
  el('sell').addEventListener('click',()=>{if(!state.eggs){note('Non ci sono uova da vendere: attendi la produzione.');return}const n=state.eggs;const gain=Math.round(n*30)/100;state.money+=gain;state.eggs=0;if(window.animateEggTruck)window.animateEggTruck();note('🚚 Il camion è arrivato a ritirare '+n+' uova! Incasso €'+gain.toFixed(2));update()});
- el('expand').addEventListener('click',()=>{if(state.money<2000||state.expanded){note('Non puoi espandere adesso.');return}state.money-=2000;state.expanded=true;state.hens+=200;if(window.syncChickenPopulation)window.syncChickenPopulation(state.hens);note('Capannone ampliato e aggiunte 200 galline! Nel recinto ora se ne vedono '+Math.min(state.hens,600)+'.');update()});
+ el('expand').addEventListener('click',()=>{if(state.money<2000){note('Cassa insufficiente!');return}state.money-=2000;state.coops++;if(window.addCoopBuilding)window.addCoopBuilding();state.hens+=200;if(window.syncChickenPopulation)window.syncChickenPopulation(state.hens);note('Costruito il pollaio numero '+state.coops+'! Capacità ampliata: +200 galline.');update()});
+ el('incubate').addEventListener('click',()=>{if(state.eggs<10){note('Servono almeno 10 uova per incubare.');return}state.eggs-=10;state.chicks+=5;note('🐣 Incubazione avviata: 5 pulcini sono nati! Cresceranno nei prossimi giorni.');update()});
  el('pause').addEventListener('click',()=>{state.paused=!state.paused;note(state.paused?'Simulazione in pausa.':'Simulazione ripresa.');update()});
- setInterval(()=>{if(state.paused)return;state.day++;const consumption=Math.ceil(state.hens*.12);if(state.feed>=consumption){state.feed-=consumption;const produced=Math.floor(state.hens*.72);state.eggs+=produced;note('Giorno '+state.day+': prodotte '+produced+' uova.')}else{state.feed=0;note('Mangime esaurito! Acquista mangime per riprendere la produzione.')}update()},8000);
+ setInterval(()=>{if(state.paused)return;state.day++;const consumption=Math.ceil((state.hens+state.young)*.12);if(state.feed>=consumption){state.feed-=consumption;const produced=Math.floor(state.hens*.72);state.eggs+=produced;note('Giorno '+state.day+': prodotte '+produced+' uova.')}else{state.feed=0;note('Mangime esaurito! Acquista mangime per riprendere la produzione.')}if(state.chicks>0){const matured=Math.min(state.chicks,Math.max(1,Math.floor(state.chicks/3)));state.chicks-=matured;state.young+=matured;note('🐤 '+matured+' pulcini sono diventati giovani polli.')}if(state.young>=10){const matured=Math.floor(state.young/10);state.young-=matured*10;state.hens+=matured*10;if(window.syncChickenPopulation)window.syncChickenPopulation(state.hens);note('🐔 '+(matured*10)+' giovani sono diventati galline adulte!')}update()},8000);
  update();note('Gioco avviato. Premi Pausa per fermare o Riprendi per continuare.');
 })();
 </script>
